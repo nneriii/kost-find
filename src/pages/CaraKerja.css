@@ -1,0 +1,256 @@
+
+.how-page {
+  --how-navy: #123b70;
+  --how-blue: #1e5aa8;
+  --how-muted: #61748a;
+  --how-border: #dce8f5;
+  --how-surface: #f4f8fd;
+
+  width: 100%;
+  padding-bottom: 56px;
+  color: var(--how-navy);
+}
+
+.how-page * {
+  box-sizing: border-box;
+}
+
+.how-hero,
+.how-steps-section,
+.how-reminder {
+  width: min(1200px, calc(100% - 48px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.how-hero {
+  margin-top: 28px;
+  padding: 58px 52px;
+  border: 1px solid var(--how-border);
+  border-radius: 24px;
+  background: linear-gradient(125deg, #f0f7fc, #e1f0fa);
+}
+
+.how-eyebrow {
+  margin: 0 0 12px;
+  color: var(--how-blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.how-hero h1 {
+  max-width: 760px;
+  margin: 0 0 18px;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.how-hero > p:not(.how-eyebrow) {
+  max-width: 680px;
+  margin: 0 0 26px;
+  color: var(--how-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.how-primary-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid var(--how-blue);
+  border-radius: 10px;
+  background: var(--how-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.how-primary-button:hover {
+  transform: translateY(-2px);
+  background: var(--how-navy);
+}
+
+.how-steps-section {
+  padding-top: 64px;
+}
+
+.how-section-heading {
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.how-section-heading h2,
+.how-reminder h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.3;
+}
+
+.how-section-heading > p:last-child {
+  margin: 0;
+  color: var(--how-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.how-steps-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.how-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--how-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(18 59 112 / 4%);
+}
+
+.how-step-number {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: var(--how-blue);
+  color: #fff;
+  font-weight: 800;
+}
+
+.how-step-content {
+  min-width: 0;
+}
+
+.how-step-content h3 {
+  margin: 2px 0 10px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.how-step-content > p {
+  margin: 0 0 18px;
+  color: var(--how-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.how-step-content ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-step-content li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--how-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.how-step-content li span {
+  color: var(--how-blue);
+  font-weight: 800;
+}
+
+.how-reminder {
+  margin-top: 56px;
+  padding: 38px;
+  border-radius: 20px;
+  background: var(--how-navy);
+  color: #fff;
+}
+
+.how-reminder h2 {
+  color: #fff;
+}
+
+.how-reminder p {
+  margin: 0 0 22px;
+  color: #dbe8f4;
+  line-height: 1.8;
+}
+
+.how-reminder .how-primary-button {
+  border-color: #fff;
+  background: #fff;
+  color: var(--how-navy);
+}
+
+.how-reminder .how-primary-button:hover {
+  background: #eaf4fc;
+}
+
+@media (max-width: 800px) {
+  .how-hero {
+    padding: 40px 32px;
+  }
+
+  .how-steps-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .how-steps-section {
+    padding-top: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .how-hero,
+  .how-steps-section,
+  .how-reminder {
+    width: calc(100% - 32px);
+  }
+
+  .how-hero {
+    margin-top: 18px;
+    padding: 30px 22px;
+    border-radius: 18px;
+  }
+
+  .how-hero h1 {
+    font-size: 31px;
+  }
+
+  .how-hero > p:not(.how-eyebrow) {
+    font-size: 14px;
+  }
+
+  .how-step-card {
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .how-step-number {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .how-step-content h3 {
+    font-size: 17px;
+  }
+
+  .how-reminder {
+    margin-top: 36px;
+    padding: 26px 22px;
+  }
+}

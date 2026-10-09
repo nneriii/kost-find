@@ -1,0 +1,141 @@
+/* ========================================
+   KOST FIND - SEARCH FORM
+======================================== */
+
+.search-form {
+  width: 100%;
+}
+
+.search-form fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(18 59 112 / 6%);
+}
+
+.search-form legend {
+  padding: 0;
+}
+
+.search-form .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.search-form .search-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-form .search-field label {
+  color: var(--navy);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.search-form .search-field input,
+.search-form .search-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #263b53;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-form .search-field input::placeholder {
+  color: #9aa8b7;
+}
+
+.search-form .search-field input:focus,
+.search-form .search-field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(30 90 168 / 12%);
+}
+
+.search-form .search-field select {
+  cursor: pointer;
+}
+
+.search-form .button-search {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.search-form .button-search:hover {
+  transform: translateY(-1px);
+  background: var(--navy);
+}
+
+.search-form .button-search:focus-visible {
+  outline: 3px solid #8bd9f1;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .search-form fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .search-form .button-search {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .search-form fieldset {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .search-form .search-field input,
+  .search-form .search-field select,
+  .search-form .button-search {
+    min-height: 48px;
+  }
+}

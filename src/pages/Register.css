@@ -1,0 +1,44 @@
+/* REGISTER PAGE */
+
+.register-card {
+  max-width: 500px;
+}
+
+.register-card .auth-heading {
+  margin-bottom: 26px;
+}
+
+.register-card .auth-form {
+  gap: 17px;
+}
+
+.auth-field-hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.register-card .auth-submit {
+  margin-top: 5px;
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    max-width: 100%;
+  }
+
+  .register-card .auth-form {
+    gap: 15px;
+  }
+}
