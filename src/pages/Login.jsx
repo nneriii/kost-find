@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Login.css";
@@ -7,13 +7,19 @@ import "./Login.css";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    alert(
-      "Form login berhasil divalidasi. Fitur autentikasi perlu dihubungkan ke backend."
-    );
+    const demoUser = {
+      name: email.split("@")[0],
+      email: email,
+    };
+
+    localStorage.setItem("kostfind_user", JSON.stringify(demoUser));
+
+    navigate("/home-after-login");
   }
 
   return (
@@ -24,7 +30,7 @@ function Login() {
         <section className="auth-card">
           <div className="auth-heading">
             <span className="auth-eyebrow">WELCOME BACK</span>
-            <h1>Masuk ke KOST FIND</h1>
+            <h1>Masuk ke KostFind</h1>
             <p>
               Temukan kost yang sesuai kebutuhanmu dengan lebih mudah.
             </p>

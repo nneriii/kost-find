@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -104,7 +104,7 @@ function Search() {
       <main className={`search-page ${showAll ? "all-kost-page" : ""}`}>
         <header className="page-intro">
           <p className="eyebrow">
-            {showAll ? "KOST FIND COLLECTION" : "FIND YOUR KOST"}
+            {showAll ? "KostFind COLLECTION" : "FIND YOUR KOST"}
           </p>
 
           <h1>
@@ -116,6 +116,13 @@ function Search() {
               ? "Jelajahi semua pilihan kost yang tersedia di kawasan Jimbaran dan sekitarnya."
               : "Cari tempat tinggal yang sesuai dengan lokasi kampus, budget, dan kebutuhanmu."}
           </p>
+
+          <div className="collection-back-wrapper">
+            <Link to="/" className="collection-back-button">
+              <span aria-hidden="true">←</span>
+                Kembali ke Home
+            </Link>
+          </div>
         </header>
 
         {!showAll && (
@@ -198,7 +205,7 @@ function Search() {
                 <h2>{showAll ? "Jelajahi Semua Kost" : "Hasil Pencarian"}</h2>
                 <p>
                   {showAll
-                    ? "Semua pilihan kost dalam katalog KOST FIND"
+                    ? "Semua pilihan kost dalam katalog KostFind"
                     : "Kost yang sesuai dengan filter pilihanmu"}
                 </p>
               </div>
@@ -227,11 +234,6 @@ function Search() {
                 </button>
               </div>
             )}
-
-            <p className="search-data-note">
-              Data kost pada website ini merupakan data contoh dan belum
-              diverifikasi sebagai listing nyata.
-            </p>
           </section>
         )}
       </main>

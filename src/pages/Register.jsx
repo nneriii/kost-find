@@ -37,7 +37,7 @@ function Register() {
       <main className="auth-page">
         <section className="auth-card register-card">
           <div className="auth-heading">
-            <span className="auth-eyebrow">JOIN KOST FIND</span>
+            <span className="auth-eyebrow">JOIN KostFind</span>
             <h1>Buat Akun</h1>
             <p>
               Daftar untuk menemukan kost yang nyaman dan sesuai kebutuhanmu.

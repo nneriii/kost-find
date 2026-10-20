@@ -1,5 +1,5 @@
 /* ========================================
-   KOST DETAIL — KOST FIND
+   KOST DETAIL — KostFind
 ======================================== */
 
 .kost-detail-page {
@@ -22,8 +22,7 @@
   color: var(--blue);
 }
 
-.detail-breadcrumb a:hover,
-.detail-back-link:hover {
+.detail-breadcrumb a:hover{
   text-decoration: underline;
 }
 
@@ -31,13 +30,6 @@
   overflow-wrap: anywhere;
 }
 
-.detail-back-link {
-  display: inline-block;
-  margin-bottom: 24px;
-  color: var(--blue);
-  font-size: 14px;
-  font-weight: 700;
-}
 
 /* HERO */
 
@@ -563,5 +555,210 @@
   .detail-property-list > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 5px;
+  }
+}
+
+
+/* GALERI FOTO */
+
+.detail-gallery {
+  min-width: 0;
+}
+
+.detail-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.detail-thumbnail {
+  height: 88px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #edf3f8;
+  cursor: pointer;
+}
+
+.detail-thumbnail.active {
+  border-color: var(--blue);
+}
+
+.detail-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-thumbnail:focus-visible {
+  outline: 3px solid #8bd9f1;
+  outline-offset: 2px;
+}
+
+/* VIDEO */
+
+.detail-video-section {
+  margin-top: 28px;
+}
+
+.detail-video-section h2 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.detail-video-list {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-video-item video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  border-radius: 12px;
+  background: #111827;
+}
+
+.detail-video-item p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* HARGA */
+
+.detail-price-heading {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.detail-price-options {
+  display: grid;
+  gap: 0;
+  width: 100%;
+}
+
+.detail-price-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 15px 0;
+  border-bottom: 1px solid #dce6f0;
+}
+
+.detail-price-option:last-child {
+  border-bottom: none;
+}
+
+.detail-price-option > span {
+  color: #53677f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.detail-price-option strong {
+  color: var(--navy);
+  font-size: 23px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.detail-price-option small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.detail-price-option.primary strong {
+  font-size: clamp(25px, 2.6vw, 32px);
+}
+
+.detail-price-unavailable {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.detail-electricity {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #dce6f0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* GOOGLE MAPS */
+
+.detail-maps-button {
+  width: 100%;
+  margin-bottom: 12px;
+  border-color: #cbdced;
+  background: #fff;
+  color: var(--blue);
+}
+
+.detail-maps-button:hover {
+  border-color: var(--blue);
+  background: #eaf3fc;
+  color: var(--navy);
+}
+
+.detail-inline-maps {
+  margin-top: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .detail-thumbnails {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .detail-thumbnail {
+    height: 72px;
+  }
+
+  .detail-price-option strong,
+  .detail-price-option.primary strong {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 380px) {
+  .detail-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+.detail-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.detail-action-buttons .detail-button,
+.detail-action-buttons .detail-secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .detail-action-buttons {
+    gap: 10px;
   }
 }

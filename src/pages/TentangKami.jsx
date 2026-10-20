@@ -11,12 +11,12 @@ function TentangKami() {
 
       <main className="about-page">
         <section className="about-hero">
-          <p className="about-eyebrow">TENTANG KOST FIND</p>
+          <p className="about-eyebrow">TENTANG KostFind</p>
 
           <h1>Membantu Kamu Menemukan Tempat Tinggal yang Tepat</h1>
 
           <p className="about-hero-description">
-            KOST FIND hadir untuk membantu mahasiswa dan pencari
+            KostFind hadir untuk membantu mahasiswa dan pencari
             hunian menemukan pilihan kost berdasarkan lokasi,
             anggaran, tipe kost, dan fasilitas yang dibutuhkan.
           </p>
@@ -33,7 +33,7 @@ function TentangKami() {
 
             <p>
               Mencari kost membutuhkan pertimbangan lokasi,
-              harga, fasilitas, dan tipe hunian. KOST FIND
+              harga, fasilitas, dan tipe hunian. KostFind
               dirancang untuk menyatukan informasi tersebut
               agar pengguna lebih mudah menemukan dan
               membandingkan pilihan.
@@ -112,7 +112,7 @@ function TentangKami() {
             melakukan pembayaran.
           </p>
           <Link to="/cara-kerja" className="about-text-link">
-            Pelajari cara kerja KOST FIND →
+            Pelajari cara kerja KostFind →
           </Link>
         </section>
       </main>

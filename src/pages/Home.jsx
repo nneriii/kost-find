@@ -17,7 +17,7 @@ function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">
-              KOST FIND
+              KostFind
             </p>
 
             <h1 id="hero-title">
@@ -107,7 +107,7 @@ function Home() {
             ))}
           </div>
         </section>
- 
+
         <section
           id="how-it-works"
           className="benefits-section how-it-works-section"
@@ -162,7 +162,7 @@ function Home() {
           aria-labelledby="benefits-title"
         >
           <header className="section-header benefits-heading">
-            <p className="eyebrow">WHY KOST FIND?</p>
+            <p className="eyebrow">WHY KostFind?</p>
 
             <h2 id="benefits-title">
               Cari Kost dengan Lebih Mudah
@@ -248,14 +248,14 @@ function Home() {
           aria-labelledby="about-title"
         >
           <div className="about-content">
-            <p className="eyebrow">TENTANG KOST FIND</p>
+            <p className="eyebrow">TENTANG KostFind</p>
 
             <h2 id="about-title">
               Membantu Kamu Menemukan Tempat Tinggal yang Tepat
             </h2>
 
             <p>
-              KOST FIND adalah platform pencarian kost yang membantu
+              KostFind adalah platform pencarian kost yang membantu
               mahasiswa dan pencari hunian menemukan pilihan tempat
               tinggal berdasarkan lokasi, anggaran, tipe kost, dan
               fasilitas yang dibutuhkan.
@@ -286,7 +286,7 @@ function Home() {
             </h2>
 
             <p>
-              Pasang kost Anda di KOST FIND dan temukan
+              Pasang kost Anda di KostFind dan temukan
               calon penghuni yang tepat.
             </p>
             </div>

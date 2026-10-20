@@ -1,0 +1,827 @@
+
+/* ========================================
+   1. PAGE & CONTAINER
+======================================== */
+
+.partner-detail-page {
+  min-height: 100vh;
+  padding: 28px 0 64px;
+  background: #f5f8fc;
+  color: #17365f;
+}
+
+.partner-detail-container {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.partner-detail-page,
+.partner-detail-page * {
+  box-sizing: border-box;
+}
+
+.partner-detail-page button,
+.partner-detail-page input,
+.partner-detail-page select,
+.partner-detail-page textarea {
+  font: inherit;
+}
+
+.partner-detail-page button {
+  cursor: pointer;
+}
+
+.partner-detail-page button:focus-visible,
+.partner-detail-page a:focus-visible,
+.partner-detail-page input:focus-visible,
+.partner-detail-page select:focus-visible,
+.partner-detail-page textarea:focus-visible {
+  outline: 3px solid #8ddcff;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   2. BREADCRUMB & BACK LINK
+======================================== */
+
+.pd-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  color: #8191a6;
+  font-size: 13px;
+}
+
+.pd-breadcrumb a {
+  color: #526b8b;
+  text-decoration: none;
+}
+
+.pd-breadcrumb a:hover {
+  color: #1e5aa8;
+}
+
+.pd-breadcrumb-current {
+  color: #1e5aa8;
+  font-weight: 600;
+}
+
+/* ========================================
+   3. PROFILE PARTNER
+======================================== */
+
+.pd-profile-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #dfe9f5;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(18 59 112 / 6%);
+}
+
+.pd-profile-image {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  background: #e4edf8;
+}
+
+.pd-profile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  object-fit: cover;
+}
+
+.pd-profile-image.pd-image-missing::after {
+  content: "Foto partner belum tersedia";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #526b8b;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pd-category-badge {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  max-width: calc(100% - 44px);
+  padding: 10px 16px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 999px;
+  background: #fff;
+  color: #1e5aa8;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(18 59 112 / 10%);
+}
+
+.pd-profile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 42px;
+}
+
+.pd-eyebrow {
+  display: inline-block;
+  color: #1e5aa8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+}
+
+.pd-profile-content h1 {
+  margin: 14px 0 12px;
+  color: #123b70;
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.pd-description {
+  margin: 0;
+  color: #687e98;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.pd-profile-meta {
+  display: grid;
+  width: 100%;
+  gap: 18px;
+  margin: 28px 0;
+  padding: 24px 0;
+  border-top: 1px solid #e5edf6;
+  border-bottom: 1px solid #e5edf6;
+}
+
+.pd-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pd-meta-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  background: #eaf2ff;
+  color: #1e5aa8;
+  font-size: 22px;
+}
+
+.pd-meta-item > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pd-meta-label {
+  color: #8797aa;
+  font-size: 12px;
+}
+
+.pd-meta-item strong {
+  color: #17365f;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pd-information-note {
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #d8e7ff;
+  border-radius: 15px;
+  background: #f5f9ff;
+}
+
+.pd-information-note strong {
+  color: #123b70;
+  font-size: 14px;
+}
+
+.pd-information-note p {
+  margin: 9px 0 0;
+  color: #687e98;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   4. BUTTONS
+======================================== */
+
+.pd-primary-button,
+.pd-secondary-button,
+.pd-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pd-primary-button,
+.pd-submit-button {
+  background: #1e5aa8;
+  color: #fff;
+}
+
+.pd-primary-button:hover,
+.pd-submit-button:hover {
+  background: #123b70;
+  transform: translateY(-1px);
+}
+
+.pd-secondary-button {
+  border-color: #cdddf0;
+  background: #fff;
+  color: #1e5aa8;
+}
+
+.pd-secondary-button:hover {
+  border-color: #1e5aa8;
+  background: #f0f6ff;
+}
+
+
+/* ========================================
+   5. INFORMATION LAYANAN
+======================================== */
+
+.pd-services-section {
+  padding: 68px 0 20px;
+}
+
+.pd-section-heading {
+  max-width: 620px;
+  margin-bottom: 26px;
+}
+
+.pd-section-heading h2,
+.pd-contact-intro h2,
+.pd-more-partners h2 {
+  margin: 10px 0;
+  color: #123b70;
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.pd-section-heading > p,
+.pd-contact-intro > p,
+.pd-more-partners > div > p {
+  margin: 0;
+  color: #71839a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.pd-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pd-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid #e0e9f4;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgb(18 59 112 / 3%);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pd-service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(18 59 112 / 7%);
+}
+
+.pd-service-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: #eaf2ff;
+  color: #1e5aa8;
+  font-size: 23px;
+}
+
+.pd-service-card h3 {
+  margin: 18px 0 8px;
+  color: #17365f;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pd-service-card > p {
+  margin: 0 0 18px;
+  color: #71839a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pd-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #1e5aa8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pd-text-button:hover {
+  color: #123b70;
+}
+
+.pd-data-note {
+  margin: 18px 0 0;
+  color: #7b8ca1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   6. CONTACT & BOOKING SECTION
+======================================== */
+
+.pd-contact-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 44px;
+  margin-top: 65px;
+  padding: 42px;
+  border: 1px solid #dfe9f5;
+  border-radius: 24px;
+  background: #edf4ff;
+}
+
+.pd-contact-intro {
+  padding-top: 12px;
+}
+
+.pd-contact-intro h2 {
+  margin-top: 15px;
+}
+
+.pd-contact-intro > p {
+  margin-bottom: 25px;
+}
+
+.pd-contact-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 17px;
+  color: #526b8b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pd-contact-benefit span {
+  display: grid;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d8e9ff;
+  color: #1e5aa8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pd-form-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0e9f4;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(18 59 112 / 5%);
+}
+
+.pd-form-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px;
+  border-bottom: 1px solid #e5edf6;
+  background: #f9fbff;
+}
+
+.pd-form-tab {
+  min-width: 0;
+  min-height: 43px;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #71839a;
+  font-size: 12px !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pd-form-tab:hover {
+  color: #1e5aa8;
+}
+
+.pd-form-tab.active {
+  border-color: #d7e6ff;
+  background: #eaf2ff;
+  color: #1e5aa8;
+}
+
+.pd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px;
+}
+
+.pd-form-heading {
+  margin-bottom: 2px;
+}
+
+.pd-form-heading h3 {
+  margin: 0 0 6px;
+  color: #123b70;
+  font-size: 20px;
+}
+
+.pd-form-heading p {
+  margin: 0;
+  color: #8291a4;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.pd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pd-field label {
+  color: #304d70;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pd-field input,
+.pd-field select,
+.pd-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dce5f0;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #17365f;
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pd-field input::placeholder,
+.pd-field textarea::placeholder {
+  color: #a0adbd;
+}
+
+.pd-field input:focus,
+.pd-field select:focus,
+.pd-field textarea:focus {
+  border-color: #5c94e5;
+  box-shadow: 0 0 0 3px rgb(92 148 229 / 12%);
+}
+
+.pd-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.pd-field-hint {
+  color: #8291a4;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pd-submit-button {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.pd-form-feedback {
+  padding: 15px;
+  border: 1px solid #cfe1ff;
+  border-radius: 11px;
+  background: #f1f7ff;
+}
+
+.pd-form-feedback strong {
+  color: #174b88;
+  font-size: 13px;
+}
+
+.pd-form-feedback p {
+  margin: 7px 0 0;
+  color: #526b8b;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.pd-privacy-note {
+  margin: -3px 0 0;
+  color: #8795a7;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+
+/* ========================================
+   7. MORE PARTNERS
+======================================== */
+
+.pd-more-partners {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 55px;
+  padding: 30px 32px;
+  border: 1px solid #e0e9f4;
+  border-radius: 19px;
+  background: #fff;
+}
+
+.pd-more-partners h2 {
+  margin: 8px 0;
+  font-size: 23px;
+}
+
+.pd-more-partners > div > p {
+  font-size: 13px;
+}
+
+.pd-more-partners .pd-secondary-button {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   8. PARTNER NOT FOUND
+======================================== */
+
+.partner-not-found {
+  max-width: 540px;
+  margin: 70px auto;
+  padding: 42px 28px;
+  border: 1px solid #e0e9f4;
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 12px 40px rgb(18 59 112 / 5%);
+}
+
+.partner-not-found-icon {
+  display: grid;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border-radius: 20px;
+  background: #eaf2ff;
+  color: #1e5aa8;
+  font-size: 34px;
+}
+
+.partner-not-found h1 {
+  margin: 0 0 12px;
+  color: #123b70;
+  font-size: 25px;
+}
+
+.partner-not-found p {
+  margin: 0 0 24px;
+  color: #71839a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   9. RESPONSIVE: TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .pd-profile-card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+
+  .pd-profile-image,
+  .pd-profile-image img {
+    min-height: 430px;
+  }
+
+  .pd-profile-content {
+    padding: 30px;
+  }
+
+  .pd-contact-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 30px;
+  }
+
+  .pd-contact-intro {
+    padding-top: 0;
+  }
+
+  .pd-contact-intro > p {
+    max-width: 620px;
+  }
+}
+
+
+/* ========================================
+   10. RESPONSIVE: MOBILE
+======================================== */
+
+@media (max-width: 620px) {
+  .partner-detail-page {
+    padding: 20px 0 42px;
+  }
+
+  .partner-detail-container {
+    width: calc(100% - 28px);
+  }
+
+  .pd-breadcrumb {
+    gap: 6px;
+    margin-bottom: 17px;
+    font-size: 11px;
+  }
+
+  .pd-back-link {
+    margin-bottom: 19px;
+    font-size: 13px;
+  }
+
+  .pd-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 19px;
+  }
+
+  .pd-profile-image {
+    min-height: 0;
+    height: 270px;
+  }
+
+  .pd-profile-image img {
+    min-height: 0;
+    height: 270px;
+  }
+
+  .pd-category-badge {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .pd-profile-content {
+    padding: 24px 20px;
+  }
+
+  .pd-profile-content h1 {
+    margin-top: 10px;
+    font-size: 29px;
+  }
+
+  .pd-description {
+    font-size: 14px;
+  }
+
+  .pd-profile-meta {
+    gap: 16px;
+    margin: 22px 0;
+    padding: 20px 0;
+  }
+
+  .pd-information-note {
+    padding: 16px;
+  }
+
+  .pd-primary-button,
+  .pd-secondary-button {
+    width: 100%;
+  }
+
+  .pd-services-section {
+    padding-top: 48px;
+  }
+
+  .pd-section-heading h2,
+  .pd-contact-intro h2 {
+    font-size: 25px;
+  }
+
+  .pd-service-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .pd-service-card {
+    padding: 21px;
+  }
+
+  .pd-contact-section {
+    gap: 24px;
+    margin-top: 44px;
+    padding: 22px 16px;
+    border-radius: 19px;
+  }
+
+  .pd-form-tabs {
+    gap: 3px;
+    padding: 7px;
+  }
+
+  .pd-form-tab {
+    font-size: 11px !important;
+  }
+
+  .pd-form {
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .pd-form-heading h3 {
+    font-size: 18px;
+  }
+
+  .pd-more-partners {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 40px;
+    padding: 23px 19px;
+  }
+
+  .pd-more-partners h2 {
+    font-size: 22px;
+  }
+
+  .partner-not-found {
+    margin: 40px auto;
+    padding: 30px 20px;
+  }
+}

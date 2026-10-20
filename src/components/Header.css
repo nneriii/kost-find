@@ -214,3 +214,37 @@
     padding-inline: 20px;
   }
 }
+
+/* NAVBAR BUTTON SEBELUM LOGIN */
+.nav-actions .button-outline,
+.nav-actions .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #1e5aa8;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e5aa8;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-actions .button-outline:hover,
+.nav-actions .button-primary:hover {
+  background: #1e5aa8;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .nav-actions .button-outline,
+  .nav-actions .button-primary {
+    width: 100%;
+    min-height: 44px;
+  }
+}

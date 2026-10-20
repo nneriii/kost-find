@@ -32,7 +32,7 @@ function Header() {
         <Link
           to="/"
           className="brand"
-          aria-label="KOST FIND - Home"
+          aria-label="KostFind - Home"
           onClick={closeMenu}
         >
           <img
@@ -40,7 +40,7 @@ function Header() {
             alt=""
             className="brand-logo"
           />
-          <span className="brand-name">KOST FIND</span>
+          <span className="brand-name">KostFind</span>
         </Link>
 
         <button
@@ -76,12 +76,16 @@ function Header() {
                 Cara Kerja
               </Link>
             </li>
-
             <li>
               <Link to="/tentang-kami" onClick={closeMenu}>
                 Tentang Kami
               </Link>
             </li>
+            <l1>
+              <Link to="/partners" onClick={closeMenu}>
+                Partner UMKM
+              </Link>
+            </l1>
           </ul>
 
           <div className="nav-actions">

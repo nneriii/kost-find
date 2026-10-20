@@ -1,5 +1,5 @@
 /* ========================================
-   KOST FIND - KOST CARD
+   KostFind - KOST CARD
 ======================================== */
 
 .kost-card {
@@ -286,5 +286,71 @@
 
   .kost-header h3 {
     font-size: 1.05rem;
+  }
+}
+
+
+.kost-image-wrapper {
+  position: relative;
+}
+
+.kost-favorite-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+
+  border: 1px solid #dce6ef;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #6b7c8f;
+
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgb(18 59 112 / 8%);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.kost-favorite-button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.kost-favorite-button:hover {
+  color: #1e5aa8;
+  border-color: #69c7e8;
+  background: #f3f6f9;
+}
+
+.kost-favorite-button.is-favorite {
+  color: #1e5aa8;
+  background: #ddf3fa;
+  border-color: #c5eaf7;
+}
+
+.kost-favorite-button.is-favorite:hover {
+  background: #c9edf8;
+}
+
+.kost-favorite-button:focus-visible {
+  outline: 2px solid #69c7e8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kost-favorite-button {
+    transition: none;
   }
 }
