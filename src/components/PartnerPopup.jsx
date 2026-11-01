@@ -12,19 +12,39 @@ import "./PartnerPopup.css";
 import partners from "../data/PartnerData.js";
 
 function PartnerPopup({ onClose }) {
+  // Batasi hanya 3 partner pertama
+  const visiblePartners = partners.slice(0, 3);
+
   const [activeIndex, setActiveIndex] = useState(0);
-  const partner = partners[activeIndex];
+  const partner = visiblePartners[activeIndex];
 
   function showNext() {
-    setActiveIndex((current) => (current + 1) % partners.length);
-  }
-
-  function showPrevious() {
-    setActiveIndex(
-      (current) => (current - 1 + partners.length) % partners.length
+    setActiveIndex((current) =>
+      (current + 1) % visiblePartners.length
     );
   }
 
+  function showPrevious() {
+    setActiveIndex((current) =>
+      (current - 1 + visiblePartners.length) %
+      visiblePartners.length
+    );
+  }
+
+  // Auto slide setiap 5 detik
+  useEffect(() => {
+    if (visiblePartners.length <= 1) return;
+
+    const slideInterval = setInterval(() => {
+      setActiveIndex((current) =>
+        (current + 1) % visiblePartners.length
+      );
+    }, 3000);
+
+    return () => clearInterval(slideInterval);
+  }, [visiblePartners.length]);
+
+  // Keyboard navigation
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === "Escape") onClose();
@@ -34,6 +54,7 @@ function PartnerPopup({ onClose }) {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
@@ -130,7 +151,7 @@ function PartnerPopup({ onClose }) {
 
         <footer className="partner-footer">
           <div className="partner-indicators" aria-label="Pilih partner">
-            {partners.map((item, index) => (
+            {visiblePartners.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
