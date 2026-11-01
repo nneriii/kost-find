@@ -1,5 +1,10 @@
+/* =========================================
+   KOSTFIND PARTNER POPUP
+   ========================================= */
 
-.partner-popup-overlay {
+/* Overlay */
+
+.partner-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -7,386 +12,490 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgb(13 28 45 / 68%);
+  background: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(5px);
-  animation: partnerOverlayIn 0.25s ease;
+  -webkit-backdrop-filter: blur(5px);
 }
 
-.partner-popup {
+/* Modal */
+
+.partner-modal {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(100%, 760px);
-  max-height: min(760px, calc(100dvh - 40px));
-  min-height: 520px;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid #dce6ee;
-  border-radius: 28px;
-  box-shadow: 0 24px 80px rgb(0 0 0 / 25%);
-  animation: partnerPopupIn 0.3s ease;
-}
-
-.partner-popup-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(18 59 112 / 90%);
-  color: #fff;
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.partner-popup-close:hover {
-  background: #1e5aa8;
-}
-
-/* WELCOME SLIDE */
-
-.partner-welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  min-height: 0;
-  padding: 38px 34px;
-  background: linear-gradient(125deg, #123b70, #1e5aa8);
-  color: #fff;
-  text-align: center;
-}
-
-.partner-welcome-logo {
-  display: block;
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 16px;
-  padding: 6px;
-  object-fit: contain;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.partner-welcome-badge {
-  padding: 6px 15px;
-  border: 1px solid rgb(221 243 250 / 25%);
-  border-radius: 999px;
-  background: rgb(221 243 250 / 13%);
-  color: #ddf3fa;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.partner-welcome h2 {
-  margin: 16px 0 10px;
-  font-size: clamp(1.45rem, 4vw, 2rem);
-  line-height: 1.3;
-}
-
-.partner-welcome p {
-  max-width: 520px;
-  margin: 0;
-  color: #e4f1ff;
-  font-size: 0.96rem;
-}
-
-/* PARTNER SLIDES */
-
-.partner-detail {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
+  width: 680px;
+  max-width: calc(100vw - 40px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-x: hidden;
   overflow-y: auto;
+  border-radius: 18px;
+  background: #fff;
+  color: #172033;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  animation: partner-enter 0.25s ease-out;
+  overscroll-behavior: contain;
 }
 
-.partner-image-wrap {
-  position: relative;
-  flex: 0 0 auto;
-  height: clamp(180px, 31vh, 270px);
-  overflow: hidden;
-  background: #dce6ee;
-}
-
-.partner-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.partner-category {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  max-width: calc(100% - 80px);
-  padding: 8px 13px;
-  border-radius: 10px;
-  background: #123b70;
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.partner-detail-content {
-  padding: 26px 32px;
-}
-
-.partner-detail-content h2 {
-  margin: 0 0 10px;
-  color: #172b3f;
-  font-size: clamp(1.2rem, 3vw, 1.55rem);
-  line-height: 1.35;
-}
-
-.partner-detail-content p {
-  margin: 0 0 12px;
-  color: #52657c;
-  font-size: 0.94rem;
-  line-height: 1.6;
-}
-
-.partner-info {
-  display: block;
-  color: #1e5aa8;
-  font-size: 0.84rem;
-  font-weight: 650;
-}
-
-/* BOTTOM NOTE AND NAVIGATION */
-
-.partner-popup-bottom {
-  flex: 0 0 auto;
-  margin-top: auto;
-  border-top: 1px solid #dce6ee;
-  background: #f3f6f9;
-}
-
-.partner-intro-note {
-  padding: 24px 28px;
-  color: #52657c;
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-.partner-intro-note span {
-  display: block;
-  margin-top: 14px;
-  padding: 12px;
-  border: 1px solid #c8e4f5;
-  border-radius: 14px;
-  background: #ddf3fa;
-  color: #123b70;
-}
-
-.partner-slide-spacer {
-  min-height: 18px;
-}
-
-.partner-popup-navigation {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-}
-
-.partner-nav-button {
-  min-height: 42px;
-  padding: 9px 14px;
-  border: 0;
-  border-radius: 12px;
-  font: inherit;
-  font-size: 0.84rem;
-  font-weight: 750;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.partner-prev {
-  justify-self: start;
-  background: #dfe7f0;
-  color: #334155;
-}
-
-.partner-prev:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.partner-next {
-  justify-self: end;
-  background: #123b70;
-  color: #fff;
-  box-shadow: 0 3px 7px rgb(18 59 112 / 16%);
-}
-
-.partner-next:hover:not(:disabled) {
-  background: #1e5aa8;
-  transform: translateY(-1px);
-}
-
-.partner-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-}
-
-.partner-dot {
-  width: 11px;
-  height: 11px;
-  flex: 0 0 11px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #cbd5e1;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.partner-dot.active {
-  background: #123b70;
-  transform: scale(1.12);
-}
-
-/* ANIMATIONS */
-
-@keyframes partnerOverlayIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes partnerPopupIn {
+@keyframes partner-enter {
   from {
     opacity: 0;
     transform: translateY(12px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-/* MOBILE */
+/* Close Button */
 
-@media (max-width: 560px) {
-  .partner-popup-overlay {
-    padding: 10px;
+.partner-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #737985;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.partner-close:hover {
+  background: #424957;
+}
+
+.partner-close svg {
+  flex-shrink: 0;
+}
+
+/* Header */
+
+.partner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 28px 62px 18px 28px;
+}
+
+.partner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #e0efff;
+  color: #075985;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.partner-badge svg {
+  flex-shrink: 0;
+  color: #f59e0b;
+}
+
+/* Location: react-icons FaMapMarkerAlt */
+
+.partner-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.partner-location svg {
+  flex-shrink: 0;
+  color: #f43f5e;
+}
+
+/* Partner Content */
+
+.partner-content {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: center;
+  gap: 19px;
+  padding: 0 28px 28px;
+}
+
+.partner-image {
+  display: block;
+  width: 248px;
+  height: 208px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.partner-info {
+  min-width: 0;
+}
+
+.partner-info h2 {
+  margin: 0 0 12px;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.partner-category {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.partner-description {
+  margin: 12px 0 20px;
+  color: #52627a;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Contact Buttons */
+
+.partner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.partner-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.partner-button svg {
+  flex-shrink: 0;
+}
+
+/* WhatsApp: react-icons FaWhatsapp */
+
+.whatsapp-button {
+  background: #079b70;
+  color: #fff;
+}
+
+.whatsapp-button svg {
+  width: 17px;
+  height: 17px;
+  color: #fff;
+}
+
+.whatsapp-button:hover {
+  background: #07845f;
+}
+
+/* Website */
+
+.website-button {
+  border-color: #e2e8f0;
+  background: #eff6ff;
+  color: #0369a1;
+}
+
+.website-button svg {
+  color: #0284c7;
+}
+
+.website-button:hover {
+  background: #dbeafe;
+}
+
+/* Footer */
+
+.partner-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px 28px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+/* Partner Indicators */
+
+.partner-indicators {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.partner-dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.partner-dot.active {
+  background: #0876b9;
+}
+
+/* Navigation */
+
+.partner-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.partner-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #dbe4ef;
+  border-radius: 11px;
+  background: #fff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.partner-nav-button svg {
+  flex-shrink: 0;
+}
+
+.partner-nav-button:hover {
+  background: #f1f5f9;
+}
+
+.partner-nav-button.next-button {
+  border-color: #0876b9;
+  background: #0876b9;
+  color: #fff;
+}
+
+.partner-nav-button.next-button:hover {
+  background: #075e94;
+}
+
+/* Keyboard Focus */
+
+.partner-close:focus-visible,
+.partner-button:focus-visible,
+.partner-dot:focus-visible,
+.partner-nav-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET & MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+  .partner-overlay {
+    padding: 14px;
   }
 
-  .partner-popup {
+  .partner-modal {
     width: 100%;
-    max-height: calc(100dvh - 20px);
-    min-height: 0;
-    border-radius: 22px;
+    max-width: 100%;
+    max-height: 90vh;
+    max-height: 90dvh;
   }
 
-  .partner-popup-close {
-    top: 12px;
-    right: 12px;
-    width: 38px;
-    height: 38px;
+  .partner-header {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px 48px 16px 18px;
   }
 
-  .partner-welcome {
-    flex: 1;
-    min-height: 0;
-    padding: 38px 22px 26px;
+  .partner-badge {
+    gap: 6px;
+    padding: 7px 10px;
+    font-size: 10px;
+    letter-spacing: 0.1px;
+    white-space: normal;
   }
 
-  .partner-welcome-logo {
-    width: 58px;
-    height: 58px;
-    margin-bottom: 12px;
+  .partner-location {
+    font-size: 12px;
   }
 
-  .partner-welcome p {
-    font-size: 0.87rem;
+  .partner-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 0 18px 22px;
   }
 
-  .partner-image-wrap {
-    height: clamp(170px, 28vh, 230px);
+  .partner-image {
+    width: 100%;
+    height: clamp(150px, 25dvh, 220px);
   }
 
-  .partner-detail-content {
-    padding: 22px 20px;
+  .partner-info h2 {
+    margin-bottom: 10px;
+    font-size: 21px;
   }
 
-  .partner-detail-content p {
-    font-size: 0.88rem;
+  .partner-description {
+    margin: 12px 0 18px;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
-  .partner-intro-note {
-    padding: 18px 16px;
-    font-size: 0.82rem;
+  .partner-actions {
+    gap: 10px;
   }
 
-  .partner-popup-navigation {
-    grid-template-columns: auto 1fr auto;
+  .partner-button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .partner-footer {
+    gap: 12px;
+    padding: 14px 18px 20px;
+  }
+
+  .partner-navigation {
     gap: 8px;
-    padding: 12px 10px;
   }
 
   .partner-nav-button {
     min-height: 40px;
     padding: 8px 10px;
-    font-size: 0.74rem;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
-  .partner-dots {
-    gap: 5px;
-  }
-
-  .partner-dot {
-    width: 8px;
-    height: 8px;
-    flex-basis: 8px;
+  .partner-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
   }
 }
 
-@media (max-height: 620px) {
-  .partner-popup {
-    min-height: 0;
+/* Small Mobile */
+
+@media (max-width: 360px) {
+  .partner-header {
+    flex-direction: column;
+    padding-right: 44px;
+    padding-left: 14px;
   }
 
-  .partner-welcome {
-    min-height: 0px;
-    padding-block: 24px;
+  .partner-content {
+    padding-right: 14px;
+    padding-left: 14px;
   }
 
-  .partner-welcome-logo {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 10px;
+  .partner-image {
+    height: 150px;
   }
 
-  .partner-welcome h2 {
-    margin-block: 10px;
+  .partner-actions {
+    flex-direction: column;
   }
 
-  .partner-intro-note {
-    padding-block: 12px;
+  .partner-button {
+    width: 100%;
+    flex: auto;
+    box-sizing: border-box;
+  }
+
+  .partner-footer {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .partner-navigation {
+    gap: 6px;
+  }
+
+  .partner-nav-button {
+    gap: 4px;
+    padding: 8px;
+    font-size: 11px;
   }
 }
+
+/* Short Screens */
+
+@media (max-height: 500px) {
+  .partner-overlay {
+    align-items: flex-start;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .partner-modal {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+}
+
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .partner-popup-overlay,
-  .partner-popup {
+  .partner-modal {
     animation: none;
+  }
+
+  .partner-close,
+  .partner-button,
+  .partner-dot,
+  .partner-nav-button {
+    transition: none;
   }
 }

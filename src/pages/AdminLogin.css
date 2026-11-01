@@ -1,0 +1,233 @@
+
+.admin-login-page {
+  min-height: 100vh;
+  background: #f6f9fc;
+  font-family: Inter;
+  color: #10243e;
+}
+
+.login-main {
+  min-height: calc(100vh - 73px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 524px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 37px 37px 38px;
+  border: 1px solid #dce5ef;
+  border-radius: 27px;
+  background: #ffffff;
+  box-shadow: 0 16px 25px rgba(15, 23, 42, 0.13);
+  text-align: center;
+}
+
+.login-lock-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  border-radius: 19px;
+  background: #e0efff;
+  color: #0875a9;
+  font-size: 0;
+}
+
+/* Ikon gembok berbentuk CSS, bukan emoji */
+.login-lock-icon::before {
+  content: "";
+  width: 17px;
+  height: 15px;
+  position: relative;
+  top: 4px;
+  border-radius: 3px;
+  background: #0875a9;
+}
+
+.login-lock-icon::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 11px;
+  margin-top: -15px;
+  border: 3px solid #0875a9;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #10243e;
+}
+
+.login-description {
+  max-width: 440px;
+  margin: 9px auto 27px;
+  color: #71839a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.login-form-group {
+  margin-bottom: 19px;
+  text-align: left;
+}
+
+.login-form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: #243b57;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-form-group input {
+  width: 100%;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 1px solid #cbd8e8;
+  border-radius: 15px;
+  outline: none;
+  background: #f8fafc;
+  color: #10243e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-form-group input:focus {
+  border-color: #0782bd;
+  box-shadow: 0 0 0 3px rgba(7, 130, 189, 0.1);
+}
+
+.login-submit-button {
+  width: 100%;
+  height: 48px;
+  margin-top: 0;
+  border: none;
+  border-radius: 15px;
+  background: #0875a9;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 90, 140, 0.18);
+}
+
+.login-submit-button:hover {
+  background: #056696;
+}
+
+.login-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-error {
+  margin-bottom: 18px;
+  padding: 11px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .login-main {
+    min-height: calc(100vh - 73px);
+    padding: 25px 16px;
+  }
+
+  .login-card {
+    padding: 30px 23px;
+    border-radius: 22px;
+  }
+
+  .login-card h1 {
+    font-size: 24px;
+  }
+}
+
+
+/* FIX: LOCK ADMIN LOGIN DESIGN */
+
+.admin-login-page {
+  font-family: Inter;
+  font-size: 14px;
+}
+
+.admin-login-page .login-main {
+  min-height: calc(100vh - 73px);
+  padding: 20px;
+}
+
+.admin-login-page .login-card {
+  width: 524px !important;
+  max-width: calc(100vw - 32px) !important;
+  padding: 37px 37px 38px !important;
+  box-sizing: border-box !important;
+  border-radius: 27px !important;
+  text-align: center;
+}
+
+.admin-login-page .login-lock-icon {
+  width: 56px !important;
+  height: 56px !important;
+  margin: 0 auto 12px !important;
+}
+
+.admin-login-page .login-card h1 {
+  font-family: Inter;
+  font-size: 22px !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+.admin-login-page .login-description {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin: 9px auto 27px !important;
+}
+
+.admin-login-page .login-form-group {
+  margin-bottom: 19px !important;
+  text-align: left;
+}
+
+.admin-login-page .login-form-group label {
+  font-size: 13px !important;
+  margin-bottom: 7px !important;
+}
+
+.admin-login-page .login-form-group input {
+  height: 45px !important;
+  font-family: Inter;
+  font-size: 13px !important;
+  border-radius: 15px !important;
+}
+
+.admin-login-page .login-submit-button {
+  height: 48px !important;
+  font-family: Inter;
+  font-size: 14px !important;
+  border-radius: 15px !important;
+}
+
+@media (max-width: 600px) {
+  .admin-login-page .login-card h1 {
+    font-size: 24px !important;
+  }
+}

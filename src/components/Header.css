@@ -1,250 +1,352 @@
-/* HEADER */
-.site-header {
-  position: sticky;
-  top: 0;
+
+/* =========================================
+   KOSTFIND HEADER
+   DESIGN REFERENCE: DEMO
+   ========================================= */
+
+.kost-header {
+  position: relative;
   z-index: 100;
+
   width: 100%;
-  background: #fff;
-  border-bottom: 1px solid #e7edf4;
+  height: 78px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
-.navbar {
-  width: min(100% - 48px, 1440px);
-  min-height: 88px;
-  margin-inline: auto;
+.kost-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+
+  width: 80%;
+  max-width: 1492px;
+  height: 100%;
+
+  margin: 0 auto;
 }
 
-/* LOGO */
-.brand {
+/* =========================================
+   BRAND
+   ========================================= */
+
+.kost-brand {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+
   flex-shrink: 0;
-  color: var(--navy);
-  font-weight: 850;
+
+  color: #111827;
+  text-decoration: none;
 }
 
-.brand-logo {
-  width: 58px;
-  height: 58px;
+.kost-brand-logo {
+  display: block;
+
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+
   object-fit: contain;
 }
 
-.brand-name {
-  font-size: 1.4rem;
-  letter-spacing: 0.03em;
+/* =========================================
+   BRAND TEXT
+   ========================================= */
+
+.kost-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
 }
 
-/* NAVIGATION PANEL */
-.nav-panel {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  margin-left: auto;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+.kost-brand-text h1 {
   margin: 0;
   padding: 0;
-  list-style: none;
+
+  color: #111827;
+
+  font-family: Inter, sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.85px;
 }
 
-.nav-links a {
-  color: var(--muted);
-  font-size: 0.96rem;
-  font-weight: 600;
-  transition: color 0.2s ease;
+.kost-brand-text h1 span {
+  color: #0876b9;
 }
 
-.nav-links a:hover {
-  color: var(--blue);
+.kost-brand-text p {
+  margin: 2px 0 0;
+  padding: 0;
+
+  color: #94a3b8;
+
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+
+  white-space: nowrap;
 }
 
-/* LOGIN AND REGISTER */
-.nav-actions {
+/* =========================================
+   HEADER NAVIGATION
+   ========================================= */
+
+.kost-header-nav {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
+
   flex-shrink: 0;
+  padding: 5px;
+
+  background: #f1f5f9;
+  border: 1px solid #dce5ef;
+  border-radius: 16px;
 }
 
-/* HAMBURGER BUTTON: HIDDEN ON DESKTOP */
-.menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #fff;
-  cursor: pointer;
-}
+/* =========================================
+   NAVIGATION LINKS
+   ========================================= */
 
-.menu-toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin: 5px 0;
-  border-radius: 2px;
-  background: var(--navy);
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.menu-toggle.is-open span:first-child {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.menu-toggle.is-open span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle.is-open span:last-child {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* TABLET AND MOBILE */
-@media (max-width: 900px) {
-  .navbar {
-    min-height: 76px;
-    width: calc(100% - 40px);
-    gap: 16px;
-  }
-
-  .brand-logo {
-    width: 48px;
-    height: 48px;
-  }
-
-  .brand-name {
-    font-size: 1.2rem;
-  }
-
-  .menu-toggle {
-    display: block;
-    flex-shrink: 0;
-  }
-
-  .nav-panel {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    margin: 0;
-    padding: 22px 24px 26px;
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 14px 24px rgb(18 59 112 / 8%);
-  }
-
-  .nav-panel.is-open {
-    display: flex;
-  }
-
-  .nav-links {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    width: 100%;
-  }
-
-  .nav-links li {
-    border-bottom: 1px solid #edf1f5;
-  }
-
-  .nav-links a {
-    display: block;
-    padding: 13px 4px;
-    font-size: 0.95rem;
-  }
-
-  .nav-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-    gap: 10px;
-  }
-
-  .nav-actions .button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
-/* SMALL MOBILE */
-@media (max-width: 480px) {
-  .navbar {
-    width: calc(100% - 28px);
-    min-height: 68px;
-  }
-
-  .brand {
-    gap: 9px;
-  }
-
-  .brand-logo {
-    width: 42px;
-    height: 42px;
-  }
-
-  .brand-name {
-    font-size: 1rem;
-  }
-
-  .menu-toggle {
-    width: 42px;
-    height: 42px;
-  }
-
-  .nav-panel {
-    padding-inline: 20px;
-  }
-}
-
-/* NAVBAR BUTTON SEBELUM LOGIN */
-.nav-actions .button-outline,
-.nav-actions .button-primary {
+.kost-nav-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid #1e5aa8;
-  border-radius: 10px;
-  background: #fff;
-  color: #1e5aa8;
-  font-size: 0.96rem;
-  font-weight: 600;
+  gap: 10px;
+
+  height: 36px;
+  padding: 0 19px;
+
+  border-radius: 12px;
+
+  color: #475569;
+
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+
   text-decoration: none;
+  white-space: nowrap;
+
   transition:
     background 0.2s ease,
     color 0.2s ease;
 }
 
-.nav-actions .button-outline:hover,
-.nav-actions .button-primary:hover {
-  background: #1e5aa8;
-  color: #fff;
+.kost-nav-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.kost-nav-link.active {
+  background: #ffffff;
+  color: #006eac;
+
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.kost-nav-link:hover {
+  background: #ffffff;
+  color: #0076b7;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .kost-header-inner {
+    width: calc(100% - 48px);
+  }
+
+  .kost-nav-link {
+    padding: 0 14px;
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 900px) {
-  .nav-actions .button-outline,
-  .nav-actions .button-primary {
+  .kost-header {
+    height: 74px;
+  }
+
+  .kost-header-inner {
+    width: calc(100% - 40px);
+    gap: 14px;
+  }
+
+  .kost-brand {
+    gap: 9px;
+  }
+
+  .kost-brand-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .kost-brand-text h1 {
+    font-size: 22px;
+  }
+
+  .kost-brand-text p {
+    font-size: 9px;
+  }
+
+  .kost-header-nav {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .kost-nav-link {
+    gap: 7px;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .kost-nav-link svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+  .kost-header {
+    height: auto;
+    min-height: 68px;
+  }
+
+  .kost-header-inner {
+    width: calc(100% - 24px);
+    min-height: 68px;
+
+    padding: 9px 0;
+
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .kost-brand {
+    gap: 9px;
+  }
+
+  .kost-brand-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .kost-brand-text h1 {
+    font-size: 20px;
+  }
+
+  .kost-brand-text p {
+    font-size: 9px;
+  }
+
+  .kost-header-nav {
     width: 100%;
-    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .kost-nav-link {
+    flex: 1;
+    min-width: 0;
+
+    gap: 5px;
+    height: 36px;
+    padding: 0 6px;
+
+    font-size: 10px;
+  }
+
+  .kost-nav-link svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 360px) {
+  .kost-header-inner {
+    width: calc(100% - 18px);
+  }
+
+  .kost-brand-text h1 {
+    font-size: 18px;
+  }
+
+  .kost-brand-text p {
+    font-size: 8px;
+  }
+
+  .kost-nav-link {
+    gap: 4px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .kost-nav-link {
+    transition: none;
+  }
+}
+
+
+/* BADGE NOTIFIKASI ADMIN */
+.admin-notification-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 5px;
+
+  background: #ff4757;
+  color: #ffffff;
+
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+
+  box-shadow: 0 2px 6px rgba(255, 71, 87, 0.25);
+  animation: adminBadgePop 0.25s ease;
+}
+
+@keyframes adminBadgePop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }

@@ -1,112 +1,136 @@
-import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { Users } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faUserGear,
+} from "@fortawesome/free-solid-svg-icons";
+
+import { supabase } from "../lib/supabaseClient";
 import "./Header.css";
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
-  const navigate = useNavigate();
+  const [pendingCount, setPendingCount] = useState(0);
   const location = useLocation();
 
-  function goToSection(sectionId) {
-    closeMenu();
+  const isAdminPage = location.pathname.startsWith("/admin");
 
-    if (location.pathname !== "/") {
-      navigate(`/#${sectionId}`);
-      return;
-    }
+  useEffect(() => {
+    let isMounted = true;
 
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
+    const fetchPendingCount = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session?.user) {
+        if (isMounted) setPendingCount(0);
+        return;
+      }
+
+      const { count, error } = await supabase
+        .from("survey_transactions")
+        .select("id", { count: "exact", head: true })
+        .eq("verification_status", "PENDING");
+
+      if (error) {
+        console.error(
+          "Gagal mengambil jumlah transaksi pending:",
+          error.message
+        );
+        return;
+      }
+
+      if (isMounted) {
+        setPendingCount(count ?? 0);
+      }
+    };
+
+    fetchPendingCount();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      fetchPendingCount();
     });
-  }
+
+    const interval = setInterval(() => {
+      fetchPendingCount();
+    }, 30000);
+
+    const channel = supabase
+      .channel("admin-pending-transactions")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "survey_transactions",
+        },
+        () => {
+          fetchPendingCount();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+      clearInterval(interval);
+      supabase.removeChannel(channel);
+    };
+  }, []);
 
   return (
-    <header className="site-header">
-      <nav className="navbar" aria-label="Navigasi utama">
-        <Link
-          to="/"
-          className="brand"
-          aria-label="KostFind - Home"
-          onClick={closeMenu}
-        >
+    <header className="kost-header">
+      <div className="kost-header-inner">
+        <a href="/" className="kost-brand" aria-label="KostFind">
           <img
             src="/images/logo.png"
-            alt=""
-            className="brand-logo"
+            alt="KostFind"
+            className="kost-brand-logo"
           />
-          <span className="brand-name">KostFind</span>
-        </Link>
 
-        <button
-          type="button"
-          className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
-          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <div
-          id="primary-navigation"
-          className={`nav-panel ${menuOpen ? "is-open" : ""}`}
-        >
-          <ul className="nav-links">
-            <li>
-              <Link to="/" onClick={closeMenu}>
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link to="/search" onClick={closeMenu}>
-                Cari Kost
-              </Link>
-            </li>
-            <li>
-              <Link to="/cara-kerja" onClick={closeMenu}>
-                Cara Kerja
-              </Link>
-            </li>
-            <li>
-              <Link to="/tentang-kami" onClick={closeMenu}>
-                Tentang Kami
-              </Link>
-            </li>
-            <l1>
-              <Link to="/partners" onClick={closeMenu}>
-                Partner UMKM
-              </Link>
-            </l1>
-          </ul>
-
-          <div className="nav-actions">
-            <Link
-              to="/login"
-              className="button button-outline"
-              onClick={closeMenu}
-            >
-              Masuk
-            </Link>
-
-            <Link
-              to="/register"
-              className="button button-primary"
-              onClick={closeMenu}
-            >
-              Daftar
-            </Link>
+          <div className="kost-brand-text">
+            <h1>
+              Kost<span>Find</span>
+            </h1>
+            <p>BALI STUDENT &amp; WORKER LIVING</p>
           </div>
-        </div>
-      </nav>
+        </a>
+
+        <nav className="kost-header-nav" aria-label="Navigasi utama">
+          <a
+            href="/"
+            className={`kost-nav-link ${
+              !isAdminPage ? "active" : ""
+            }`}
+          >
+            <Users size={18} fill="currentColor" strokeWidth={2.5} />
+            <span>Portal Pencari Kost</span>
+          </a>
+
+          <a
+            href="/admin"
+            className={`kost-nav-link ${
+              isAdminPage ? "active" : ""
+            }`}
+          >
+            <FontAwesomeIcon icon={faUserGear} />
+            <span>Admin Dashboard</span>
+
+            {pendingCount > 0 && (
+              <span
+                className="admin-notification-count"
+                aria-label={`${pendingCount} transaksi menunggu verifikasi`}
+              >
+                {pendingCount > 99 ? "99+" : pendingCount}
+              </span>
+            )}
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

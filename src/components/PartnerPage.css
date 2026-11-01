@@ -1,0 +1,514 @@
+/* =====================================
+   PARTNER PAGE
+===================================== */
+
+.partner-page {
+  width: 100%;
+  margin-top: 30px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(15, 40, 70, 0.04);
+}
+
+/* HEADER */
+
+.partner-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e7edf5;
+}
+
+.partner-page-header > div:first-child {
+  min-width: 0;
+}
+
+.partner-page-header h2 {
+  margin: 0 0 5px;
+  color: #111827;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.partner-page-header p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.partner-verified {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 7px 14px;
+  color: #059669;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* CATEGORY */
+
+.partner-category-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid #e7edf5;
+}
+
+.partner-category-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 14px;
+  background: #f0f4f8;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.partner-category-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.partner-category-btn:hover {
+  background: #dcecf8;
+  color: #0875b5;
+  transform: translateY(-1px);
+}
+
+.partner-category-btn.active {
+  background: #0875b5;
+  color: #ffffff;
+}
+
+/* PARTNER GRID */
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 25px;
+  padding-top: 25px;
+}
+
+/* PARTNER CARD */
+
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e0e8f2;
+  border-radius: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-3px);
+  border-color: #b9d9ee;
+  box-shadow: 0 8px 20px rgba(20, 55, 90, 0.08);
+}
+
+/* IMAGE */
+
+.partner-image-wrapper {
+  width: 100%;
+  height: 180px;
+  min-height: 180px;
+  flex: 0 0 180px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e8eef5;
+}
+
+.partner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.partner-card:hover .partner-image {
+  transform: scale(1.04);
+}
+
+/* CARD CONTENT */
+
+.partner-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 10px;
+}
+
+.partner-category-label {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 9px;
+  margin-bottom: 9px;
+  color: #075985;
+  background: #e0f0ff;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.partner-card h3 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.partner-description {
+  min-height: 0;
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* CARD FOOTER */
+
+.partner-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.partner-information {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.partner-information span {
+  color: #8293aa;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.partner-information svg {
+  flex-shrink: 0;
+  color: #ef476f;
+}
+
+/* WHATSAPP BUTTON */
+
+.partner-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 5px;
+  height: 30px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 20px;
+  color: #ffffff;
+  background: #059b70;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.partner-whatsapp-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.partner-whatsapp-btn:hover {
+  background: #047d5b;
+}
+
+.partner-whatsapp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.partner-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.partner-empty h3 {
+  margin: 12px 0 5px;
+  color: #334155;
+}
+
+.partner-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .partner-page .partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .partner-page {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .partner-page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .partner-page-header > div:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .partner-page-header h2 {
+    font-size: 17px;
+  }
+
+  .partner-page-header p {
+    font-size: 11px;
+  }
+
+  .partner-verified {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .partner-verified svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .partner-category-list {
+    gap: 8px;
+  }
+
+  .partner-category-btn {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .partner-page .partner-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .partner-page .partner-card {
+    padding: 16px;
+  }
+}
+
+/* EXTRA SMALL SCREEN */
+
+@media (max-width: 380px) {
+.partner-page-header {
+    align-items: flex-start;
+  }
+
+  .partner-page-header h2 {
+    font-size: 15px;
+  }
+
+  .partner-page-header p {
+    font-size: 10px;
+  }
+
+  .partner-verified {
+    padding: 5px 7px;
+    font-size: 9px;
+  }
+}
+
+/* =====================================
+   FIX: COMPACT PARTNER CARD
+===================================== */
+
+.partner-page .partner-grid {
+  align-items: stretch;
+}
+
+.partner-page .partner-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.partner-page .partner-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 10px;
+}
+
+.partner-page .partner-description {
+  margin-bottom: 10px;
+}
+
+.partner-page .partner-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* =====================================
+   FINAL FIX: IMAGE & CONTENT SPACING
+===================================== */
+
+/* Tampilkan gambar/logo secara utuh */
+.partner-page .partner-image-wrapper {
+  width: 100%;
+  height: 180px;
+  min-height: 180px;
+  flex: 0 0 180px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e8eef5;
+}
+
+.partner-page .partner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Kurangi jarak nama brand ke deskripsi */
+.partner-page .partner-card h3 {
+  margin-top: 0;
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+
+.partner-page .partner-description {
+  margin-top: 0 !important;
+  margin-bottom: 10px;
+  min-height: 0;
+  line-height: 1.5;
+}
+
+/* Pastikan konten tidak membuat ruang kosong tambahan */
+.partner-page .partner-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: initial;
+  gap: 0;
+  padding-top: 10px;
+}
+
+/* =====================================
+   FINAL FIX: ALIGN ALL CARD FOOTERS
+===================================== */
+
+.partner-page .partner-grid {
+  align-items: stretch;
+}
+
+.partner-page .partner-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.partner-page .partner-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 0;
+}
+
+.partner-page .partner-description {
+  margin-bottom: 10px;
+}
+
+.partner-page .partner-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto !important;
+  padding-top: 11px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Location */
+.partner-page .partner-information span {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.partner-page .partner-information svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* WhatsApp button */
+.partner-page .partner-whatsapp-btn {
+  height: 36px;
+  min-height: 36px;
+  padding: 6px 13px;
+  gap: 6px;
+  font-size: 12px;
+  border-radius: 22px;
+}
+
+.partner-page .partner-whatsapp-btn svg {
+  width: 15px;
+  height: 15px;
+}
