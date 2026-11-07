@@ -15,8 +15,10 @@ import {
   faLock,
   faXmark,
   faRotate,
-  faArrowLeft,
+  faCheck,
+  faArrowLeft
 } from "@fortawesome/free-solid-svg-icons";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import PartnerPage from "../components/PartnerPage";
 import Header from "../components/Header";
 import "./Home.css";
@@ -87,14 +89,15 @@ const statusLabels = {
   VERIFIED: "Terverifikasi",
   REJECTED: "Pembayaran Ditolak",
   MENUNGGU: "MENUNGGU",
-  BELUM_BAYAR: "BELUM_BAYAR",
-  SUDAH_BAYAR: "SUDAH_BAYAR",
-  BELUM_SURVEI: "BELUM_SURVEI",
+  BELUM_BAYAR: "BELUM BAYAR",
+  SUDAH_BAYAR: "SUDAH BAYAR",
+  BELUM_SURVEI: "BELUM SURVEI",
   SELESAI: "SELESAI",
   pending: "Menunggu Proses",
   confirmed: "Dikonfirmasi",
   completed: "Selesai",
   cancelled: "Dibatalkan",
+  MENUNGGU_VERIFIKASI: "Menunggu Verifikasi Admin",
 };
 
 // =========================================
@@ -130,10 +133,38 @@ function Home() {
   const [surveyTime, setSurveyTime] = useState("");
   const [paymentProof, setPaymentProof] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [partnerData, setPartnerData] = useState([]);
+  const [partnerLoading, setPartnerLoading] = useState(true);
+  const [partnerError, setPartnerError] = useState("");
+  const [adminWhatsapp, setAdminWhatsapp] = useState("");
+  const [decisionSubmitting, setDecisionSubmitting] = useState(false);
+  // MODAL PELUNASAN DEAL
+  const [showSettlementModal, setShowSettlementModal] = useState(false);
+  const [selectedSettlementToken, setSelectedSettlementToken] = useState("");
+  const [settlementProof, setSettlementProof] = useState(null);
+  const [settlementSubmitting, setSettlementSubmitting] = useState(false);
 
   // =========================================
   // MENGAMBIL DATA KOST
   // =========================================
+
+  useEffect(() => {
+    const loadAdminWhatsapp = async () => {
+      const { data, error } = await supabase
+        .from("admin_settings")
+        .select("whatsapp_number")
+        .eq("id", true)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Gagal mengambil nomor WhatsApp admin:", error);
+      } else {
+        setAdminWhatsapp(data?.whatsapp_number || "");
+      }
+    };
+
+    loadAdminWhatsapp();
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -145,7 +176,7 @@ function Home() {
       const { data, error } = await supabase
         .from("kosts")
         .select(
-          "id, name, area, address, price, price_period, available, image_url, is_active"
+          "id, name, area, address, price, price_yearly, price_period, available, image_url, is_active"
         )
         .eq("is_active", true)
         .order("id", { ascending: true });
@@ -166,6 +197,7 @@ function Home() {
       setKostData(
         (data || []).map((kost) => ({
           ...kost,
+          priceYearly: kost.price_yearly,
           image: kost.image_url,
         }))
       );
@@ -174,6 +206,39 @@ function Home() {
     };
 
     fetchKostData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchPartnerData = async () => {
+      setPartnerLoading(true);
+      setPartnerError("");
+
+      const { data, error } = await supabase
+        .from("partners")
+        .select("*")
+        .eq("is_active", true)
+        .order("id", { ascending: true });
+
+      if (!isMounted) return;
+
+      if (error) {
+        console.error("Gagal mengambil data partner:", error);
+        setPartnerError("Data partner gagal dimuat.");
+        setPartnerLoading(false);
+        return;
+      }
+
+      setPartnerData(data || []);
+      setPartnerLoading(false);
+    };
+
+    fetchPartnerData();
 
     return () => {
       isMounted = false;
@@ -209,38 +274,67 @@ function Home() {
     try {
       const results = await Promise.all(
         savedTokens.map(async (item) => {
-          const { data, error } = await supabase.functions.invoke(
-            "get-transaction-status",
-            {
-              body: {
+          try {
+            const { data, error } = await supabase.functions.invoke(
+              "get-transaction-status",
+              {
+                body: {
+                  tracking_token: item.tracking_token,
+                },
+              }
+            );
+
+            if (error) {
+              console.error(
+                "Gagal mengambil transaksi:",
+                item.transaction_code,
+                error
+              );
+
+              return {
+                success: false,
+                error: "Gagal mengambil data transaksi.",
                 tracking_token: item.tracking_token,
-              },
+                transaction_code: item.transaction_code,
+              };
             }
-          );
 
-          if (error) {
-            console.error("Gagal mengambil transaksi:", error);
-            throw error;
-          }
+            if (!data?.success || !data?.transaction) {
+              return {
+                success: false,
+                error:
+                  data?.error || "Data transaksi tidak ditemukan.",
+                tracking_token: item.tracking_token,
+                transaction_code: item.transaction_code,
+              };
+            }
 
-          if (!data?.success) {
             return {
-              error:
-                data?.error || "Data transaksi tidak ditemukan.",
+              ...data,
+              tracking_token: item.tracking_token,
+              transaction_code:
+                data.transaction.transaction_code ||
+                item.transaction_code,
+            };
+          } catch (error) {
+            console.error(
+              "Error transaksi:",
+              item.transaction_code,
+              error
+            );
+
+            return {
+              success: false,
+              error: "Terjadi kesalahan saat mengambil transaksi.",
+              tracking_token: item.tracking_token,
               transaction_code: item.transaction_code,
             };
           }
-
-          return {
-            ...data,
-            transaction_code:
-              data.transaction?.transaction_code ||
-              item.transaction_code,
-          };
         })
       );
 
       setStatusTransactions(results.reverse());
+
     } catch (error) {
       console.error("Gagal memuat status transaksi:", error);
 
@@ -249,6 +343,168 @@ function Home() {
       );
     } finally {
       setStatusLoading(false);
+    }
+  }
+  // =========================================
+  // KEPUTUSAN CUSTOMER SETELAH SURVEI
+  // =========================================
+
+
+  function closeSettlementModal() {
+    if (settlementSubmitting) return;
+
+    setShowSettlementModal(false);
+    setSelectedSettlementToken("");
+    setSettlementProof(null);
+  }
+
+  async function handleSurveyDecision(trackingToken, decision) {
+    // DEAL hanya membuka modal pembayaran.
+    // Belum ada keputusan yang disimpan ke database.
+    if (decision === "DEAL") {
+      setSelectedSettlementToken(trackingToken);
+      setSettlementProof(null);
+      setShowSettlementModal(true);
+
+      showNotification(
+        "info",
+        "Silakan selesaikan pembayaran Rp20.000 dan kirim bukti untuk mengonfirmasi DEAL."
+      );
+
+      return;
+    }
+
+    if (decisionSubmitting) return;
+
+    setDecisionSubmitting(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "submit-customer-decision",
+        {
+          body: {
+            tracking_token: trackingToken,
+            decision: "TIDAK_DEAL",
+          },
+        }
+      );
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error ||
+          error?.message ||
+          "Keputusan gagal disimpan."
+        );
+      }
+
+      await loadTransactions();
+
+      showNotification(
+        "success",
+        "Keputusan TIDAK DEAL berhasil disimpan."
+      );
+
+    } catch (error) {
+      console.error("Gagal menyimpan keputusan:", error);
+
+      showNotification(
+        "warning",
+        error.message || "Keputusan gagal disimpan."
+      );
+
+      await loadTransactions();
+
+    } finally {
+      setDecisionSubmitting(false);
+    }
+  }
+
+  // =========================================
+  // SUBMIT BUKTI PELUNASAN DEAL RP20.000
+  // =========================================
+
+  async function handleSubmitSettlement(event) {
+    event.preventDefault();
+
+    if (settlementSubmitting) return;
+
+    if (!selectedSettlementToken) {
+      showNotification("warning", "Token transaksi tidak ditemukan.");
+      return;
+    }
+
+    if (!settlementProof) {
+      showNotification("warning", "Silakan unggah bukti pembayaran.");
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (!allowedTypes.includes(settlementProof.type)) {
+      showNotification(
+        "warning",
+        "Format bukti pembayaran harus JPG, PNG, atau WEBP."
+      );
+      return;
+    }
+
+    if (
+      settlementProof.size === 0 ||
+      settlementProof.size > 5 * 1024 * 1024
+    ) {
+      showNotification(
+        "warning",
+        "Ukuran bukti pembayaran harus lebih dari 0 dan maksimal 5 MB."
+      );
+      return;
+    }
+
+    setSettlementSubmitting(true);
+
+    try {
+      const formData = new FormData();
+
+      formData.append("tracking_token", selectedSettlementToken);
+      formData.append("payment_proof", settlementProof);
+
+      const { data, error } = await supabase.functions.invoke(
+        "submit-settlement-proof",
+        {
+          body: formData,
+        }
+      );
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error ||
+            error?.message ||
+            "Bukti pelunasan gagal dikirim."
+        );
+      }
+
+      setShowSettlementModal(false);
+      setSettlementProof(null);
+      setSelectedSettlementToken("");
+
+      showNotification(
+        "success",
+        "Bukti pembayaran Rp20.000 berhasil dikirim. Menunggu verifikasi Admin."
+      );
+
+      await loadTransactions();
+    } catch (error) {
+      console.error("Gagal mengirim bukti pelunasan:", error);
+
+      showNotification(
+        "warning",
+        error.message || "Terjadi kesalahan saat mengirim bukti pembayaran."
+      );
+    } finally {
+      setSettlementSubmitting(false);
     }
   }
 
@@ -582,7 +838,7 @@ function Home() {
             onClick={() => setNotification(null)}
             aria-label="Tutup notifikasi"
           >
-            ×
+            <FontAwesomeIcon icon={faXmark} />
           </button>
         </div>
       )}
@@ -628,7 +884,7 @@ function Home() {
                 disabled={isSubmitting}
                 aria-label="Tutup formulir"
               >
-                ×
+                <FontAwesomeIcon icon={faXmark} />
               </button>
             </div>
 
@@ -729,22 +985,17 @@ function Home() {
               <div className="survey-divider" />
 
               <div className="survey-payment-box">
-                <div className="survey-qris-placeholder">
-                  <strong>QRIS STANDARD</strong>
+                <div className="qris-image-wrapper">
+                  <span className="qris-label">QRIS STANDARD</span>
 
-                  <div className="qris-placeholder-code">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
+                  <img
+                    src="/images/qris.png"
+                    alt="QRIS KostFind"
+                    className="qris-image"
+                    onError={(e) => console.error("Gambar QRIS gagal dimuat:", e.currentTarget.src)}
+                  />
 
-                  <small>QRIS KostFind</small>
+                  <span className="qris-caption">QRIS KostFind</span>
                 </div>
 
                 <div className="survey-payment-description">
@@ -811,7 +1062,129 @@ function Home() {
         </div>
       )}
 
-      {/* =========================================
+  {/* =========================================
+      MODAL PELUNASAN DEAL RP20.000
+  ========================================= */}
+
+  {showSettlementModal && (
+    <div
+      className="survey-modal-overlay"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          closeSettlementModal();
+        }
+      }}
+    >
+      <div
+        className="survey-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settlement-modal-title"
+      >
+        <div className="survey-modal-header">
+          <div>
+            <h2 id="settlement-modal-title">
+              Pelunasan Pembayaran DEAL Rp20.000
+            </h2>
+
+            <p>
+              Silakan selesaikan pembayaran untuk melanjutkan proses
+              pengambilan kamar kost.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="survey-modal-close"
+            onClick={() => closeSettlementModal}
+            disabled={settlementSubmitting}
+            aria-label="Tutup modal"
+          >
+            <FontAwesomeIcon icon={faXmark} />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmitSettlement}>
+          <div className="survey-payment-box">
+            <div className="qris-image-wrapper">
+              <span className="qris-label">QRIS STANDARD</span>
+
+              <img
+                src="/images/qris.png"
+                alt="QRIS KostFind"
+                className="qris-image"
+              />
+
+              <span className="qris-caption">
+                QRIS KostFind
+              </span>
+            </div>
+
+            <div className="survey-payment-description">
+              <h3>Pelunasan: Rp20.000</h3>
+
+              <p>
+                Scan kode QRIS di atas menggunakan GoPay, OVO,
+                ShopeePay, BCA, Mandiri, atau m-Banking Anda.
+                Setelah pembayaran berhasil, unggah bukti transfer.
+              </p>
+            </div>
+          </div>
+
+          <div className="survey-upload-group">
+            <label htmlFor="settlement-payment-proof">
+              UNGGAH BUKTI TRANSFER RP20.000
+            </label>
+
+            <input
+              id="settlement-payment-proof"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(event) =>
+                setSettlementProof(
+                  event.target.files?.[0] || null
+                )
+              }
+              required
+            />
+
+            {settlementProof && (
+              <span className="survey-file-name">
+                File: {settlementProof.name}
+              </span>
+            )}
+
+            <small>
+              Format JPG, PNG, atau WEBP. Maksimal 5 MB.
+            </small>
+          </div>
+
+          <div className="survey-modal-footer">
+            <button
+              type="button"
+              className="survey-cancel-button"
+              onClick={() => closeSettlementModal}
+              disabled={settlementSubmitting}
+            >
+              Nanti
+            </button>
+
+            <button
+              type="submit"
+              className="survey-submit-button"
+              disabled={settlementSubmitting}
+            >
+              {settlementSubmitting
+                ? "Mengirim Bukti..."
+                : "Kirim Bukti Pembayaran"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )}
+
+    {/* =========================================
           HERO BANNER
       ========================================= */}
 
@@ -1049,16 +1422,18 @@ function Home() {
                             <span>HARGA SEWA</span>
 
                             <p>
-                              {formatPrice(kost.price)}
+                              {formatPrice(kost.price ?? kost.priceYearly)}
 
-                              {kost.price !== null &&
-                                kost.price !== undefined && (
-                                  <small>
-                                    {kost.price_period === "yearly"
-                                      ? " /thn"
-                                      : " /bln"}
-                                  </small>
-                                )}
+                              {(kost.price ?? kost.priceYearly) != null && (
+                                <small>
+                                  {kost.price == null && kost.priceYearly != null
+                                    ? "/tahun"
+                                    : kost.price_period === "yearly" ||
+                                      kost.price_period === "priceYearly"
+                                    ? "/tahun"
+                                    : "/bulan"}
+                                </small>
+                              )}
                             </p>
                           </div>
 
@@ -1088,22 +1463,22 @@ function Home() {
                           </button>
                         </div>
                       </div>
-                    </article>
+                   </article>
                   );
                 })}
             </section>
 
-            {!loading &&
-              !errorMessage &&
-              filteredKost.length === 0 && (
-                <p className="empty-catalog">
-                  Tidak ada kost di wilayah yang dipilih.
-                </p>
-              )}
-          </>
-        )}
+          {!loading &&
+             !errorMessage &&
+            filteredKost.length === 0 && (
+              <p className="empty-catalog">
+                Tidak ada kost di wilayah yang dipilih.
+              </p>
+            )}
+        </>
+      )}
 
-        {/* =========================================
+      {/* =========================================
             HALAMAN PARTNER UMKM
         ========================================= */}
 
@@ -1178,6 +1553,13 @@ function Home() {
                 {statusTransactions.map((item, index) => {
                   const transaction = item.transaction;
 
+                  const isSurveyVerified =
+                    transaction?.initial_payment_status === "VERIFIED" ||
+                    transaction?.verification_status === "VERIFIED";
+
+                  const canContactAdmin =
+                    isSurveyVerified && Boolean(adminWhatsapp);
+
                   if (!transaction) {
                     return (
                       <article
@@ -1197,10 +1579,31 @@ function Home() {
                   }
 
                   const verificationStatus =
-                    transaction.verification_status || "PENDING";
+                    transaction.initial_payment_status ||
+                    transaction.verification_status ||
+                    "PENDING";
 
                   const isVerified =
-                    verificationStatus === "VERIFIED";
+                    ["VERIFIED", "TERVERIFIKASI", "APPROVED", "SUDAH_BAYAR"]
+                      .includes(String(verificationStatus).toUpperCase());
+
+                  const settlementStatus =
+                    transaction.settlement_payment_status || "BELUM_BAYAR";
+
+                  const hasDeal =
+                    ["DEAL", "BERHASIL_DEAL"].includes(
+                      String(
+                        transaction.customer_decision || transaction.deal_status || ""
+                      ).toUpperCase()
+                    );
+
+                  const mainStatusText = !isVerified
+                    ? statusLabels[verificationStatus] || verificationStatus
+                    : hasDeal && settlementStatus !== "SUDAH_BAYAR"
+                      ? "DEAL - Menunggu Verifikasi Pelunasan"
+                      : hasDeal
+                        ? "DEAL - Pelunasan Terverifikasi"
+                        : "Terverifikasi";
 
                   return (
                     <article
@@ -1277,7 +1680,7 @@ function Home() {
 
                             <strong>
                               {transaction.survey_date}
-                              {" @ "}
+                              {"  "}
                               {transaction.survey_time?.slice(0, 5) || "-"}
                               {" WITA"}
                             </strong>
@@ -1301,11 +1704,7 @@ function Home() {
                             <span>Pelunasan Deal (Rp20k):</span>
 
                             <strong>
-                              {statusLabels[
-                                transaction.deal_status
-                              ] ||
-                                transaction.deal_status ||
-                                "-"}
+                              {statusLabels[settlementStatus] || settlementStatus}
                             </strong>
                           </div>
 
@@ -1316,19 +1715,97 @@ function Home() {
                             </div>
                           )}
 
-                          <button
-                            type="button"
-                            className="transaction-contact-button"
-                            disabled={!isVerified}
-                          >
-                            <FontAwesomeIcon icon={faLock} />
-
-                            {isVerified
-                              ? "Hubungi Admin WA"
-                              : "Hubungi Admin WA (Terkunci Hingga Verifikasi Rp30k)"}
-                          </button>
+                          {canContactAdmin ? (
+                            <a
+                              href={`https://wa.me/${adminWhatsapp.replace(/\D/g, "").replace(/^0/, "62")}?text=${encodeURIComponent(
+                                `Halo Admin KostFind, saya ingin menanyakan transaksi survei saya.\n\nNama: ${transaction.customer_name}\nID Transaksi: ${transaction.transaction_code}\nBiaya Survei: Rp30.000\nStatus: Terverifikasi`
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="transaction-contact-button active"
+                            >
+                              <FontAwesomeIcon icon={faWhatsapp} />
+                              Hubungi Admin via WhatsApp Business
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              className="transaction-contact-button disabled"
+                              disabled
+                            >
+                              <FontAwesomeIcon icon={faLock} />
+                                {!isVerified
+                                  ? "Hubungi Admin WA (Terkunci Hingga Verifikasi Rp30k)"
+                                  : "Nomor WhatsApp Admin Belum Tersedia"}
+                            </button>
+                          )}
                         </div>
                       </div>
+
+                      {/* PANEL KEPUTUSAN SURVEI */}
+                      {transaction.survey_result === "SURVEI_SELESAI" && (
+                        <div className="survey-completed-panel">
+                          <div className="survey-completed-header">
+                            <h3>Survei Telah Selesai Dilaksanakan!</h3>
+                          </div>
+
+                          {transaction.customer_decision ? (
+                            <div
+                              className={`decision-result ${
+                                String(transaction.customer_decision).trim().toUpperCase() === "TIDAK_DEAL"
+                                  ? "decision-rejected"
+                                  : "decision-approved"
+                              }`}
+                            >
+                              <FontAwesomeIcon
+                                icon={
+                                  String(transaction.customer_decision).trim().toUpperCase() === "TIDAK_DEAL"
+                                    ? faXmark
+                                    : faCheck
+                                }
+                              />
+
+                              <div>
+                                <strong>
+                                  {String(transaction.customer_decision).trim().toUpperCase() === "TIDAK_DEAL"
+                                    ? "Anda Memilih TIDAK DEAL"
+                                    : "Anda Memilih DEAL"}
+                                </strong>
+
+                                <p>
+                                  Keputusan Anda telah tersimpan dan tidak dapat diubah kembali.
+                                </p>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="survey-decision-buttons">
+                              <button
+                                type="button"
+                                className="deal-button"
+                                disabled={decisionSubmitting}
+                                onClick={() =>
+                                  handleSurveyDecision(item.tracking_token, "DEAL")
+                                }
+                              >
+                                <FontAwesomeIcon icon={faCheck} />
+                                  [DEAL] Saya Berminat & Ingin Ambil Kamar
+                              </button>
+
+                              <button
+                                type="button"
+                                className="not-deal-button"
+                                disabled={decisionSubmitting}
+                                onClick={() =>
+                                  handleSurveyDecision(item.tracking_token, "TIDAK_DEAL")
+                                }
+                              >
+                                <FontAwesomeIcon icon={faXmark} />
+                                  [TIDAK DEAL] Saya Belum Berminat
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </article>
                   );
                 })}

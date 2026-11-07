@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   FaHeartbeat,
   FaTshirt,
@@ -10,7 +10,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-import partners from "../data/PartnerData";
+import { supabase } from "/src/lib/supabaseClient";
 import "./PartnerPage.css";
 
 const categories = [
@@ -28,6 +28,11 @@ const categories = [
     id: "motor",
     label: "Sewa Motor",
     icon: FaMotorcycle,
+  },
+  {
+    id: "print",
+    label: "Print & Fotocopy",
+    icon: FaPrint,
   },
 ];
 
@@ -55,23 +60,40 @@ function getCategoryGroup(category = "") {
 
 function PartnerPage() {
   const [activeCategory, setActiveCategory] = useState("beauty");
+  const [partners, setPartners] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchPartners = async () => {
+      setLoading(true);
+      setError("");
+
+      const { data, error } = await supabase
+        .from("partners")
+        .select("*")
+        .eq("is_active", true)
+        .order("id", { ascending: true });
+
+      if (error) {
+        console.error("Gagal mengambil data partner:", error);
+        setError("Gagal memuat data partner.");
+      } else {
+        setPartners(data || []);
+      }
+
+      setLoading(false);
+    };
+
+    fetchPartners();
+  }, []);
 
   const filteredPartners = useMemo(() => {
     return partners.filter(
       (partner) =>
         getCategoryGroup(partner.category) === activeCategory
     );
-  }, [activeCategory]);
-
-  const handleWhatsApp = (number) => {
-    if (!number) return;
-
-    window.open(
-      `https://wa.me/${number}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
+  }, [partners, activeCategory]);
 
   return (
     <section className="partner-page">
@@ -85,8 +107,8 @@ function PartnerPage() {
         </div>
 
         <div className="partner-verified">
-            <FaCheckCircle size={14} />
-            <span>Verified Partners</span>
+          <FaCheckCircle size={14} />
+          <span>Verified Partners</span>
         </div>
       </div>
 
@@ -103,10 +125,7 @@ function PartnerPage() {
               }`}
               onClick={() => setActiveCategory(category.id)}
             >
-              <Icon
-                size={16}
-                className="partner-category-icon"
-              />
+              <Icon size={16} className="partner-category-icon" />
               <span>{category.label}</span>
             </button>
           );
@@ -114,19 +133,30 @@ function PartnerPage() {
       </div>
 
       <div className="partner-grid">
-        {filteredPartners.length > 0 ? (
+        {loading ? (
+          <div className="partner-empty">
+            <p>Memuat data partner...</p>
+          </div>
+        ) : error ? (
+          <div className="partner-empty">
+            <h3>Terjadi Kesalahan</h3>
+            <p>{error}</p>
+          </div>
+        ) : filteredPartners.length > 0 ? (
           filteredPartners.map((partner) => (
             <article className="partner-card" key={partner.id}>
               <div className="partner-image-wrapper">
-                <img
-                  src={partner.image}
-                  alt={partner.name}
-                  className="partner-image"
-                  loading="lazy"
-                  onError={(event) => {
-                    event.currentTarget.style.display = "none";
-                  }}
-                />
+                {partner.image_url ? (
+                  <img
+                    src={partner.image_url}
+                    alt={partner.name}
+                    className="partner-image"
+                    loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : null}
               </div>
 
               <div className="partner-card-content">
@@ -141,29 +171,36 @@ function PartnerPage() {
                 </p>
 
                 <div className="partner-card-footer">
-                    <div className="partner-information">
-                        <FaMapMarkerAlt size={14} />
-                        <span>{partner.location}</span>
-                    </div>
+                  <div className="partner-information">
+                    <FaMapMarkerAlt size={14} />
+                    <span>{partner.address}</span>
+                  </div>
 
-                    <a
-                        className="partner-whatsapp-btn"
-                        href={`https://wa.me/${partner.whatsapp}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <FaWhatsapp size={14} />
-                        WhatsApp
-                    </a>
+                  <a
+                    className="partner-whatsapp-btn"
+                    href={
+                      partner.phone
+                        ? `https://wa.me/${partner.phone.replace(/\D/g, "")}`
+                        : undefined
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => {
+                      if (!partner.phone) event.preventDefault();
+                    }}
+                  >
+                    <FaWhatsapp size={14} />
+                    WhatsApp
+                  </a>
                 </div>
               </div>
             </article>
           ))
         ) : (
-            <div className="partner-empty">
-                <h3>Partner Belum Tersedia</h3>
-                <p>Belum ada partner untuk kategori ini.</p>
-            </div>
+          <div className="partner-empty">
+            <h3>Partner Belum Tersedia</h3>
+            <p>Belum ada partner untuk kategori ini.</p>
+          </div>
         )}
       </div>
     </section>

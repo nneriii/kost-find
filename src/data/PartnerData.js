@@ -84,6 +84,39 @@ const partners = [
     whatsapp: "6281803767240",
     website: "https://maps.app.goo.gl/9VxyRLHJ5jJMpoRF6"
   },
+  {
+    id: 8,
+    name: "Purnama Laundry (Tukad Melangit)",
+    category: "Laundry",
+    description:
+      "Pakaian Bersih, Wangi, & Rapi Setiap Hari.",
+    image: "/images/partners/purnama.jpg",
+    location: "Denpasar",
+    whatsapp: "6285238241906",
+    website: "https://maps.app.goo.gl/RhggDbzXxvaxgsNu9"
+  },
+  {
+    id: 9,
+    name: "Laundry Ceria Denpasar",
+    category: "Laundry",
+    description:
+      "Higenis, Praktis, Bersih, Rapi, & Wangi.",
+    image: "/images/partners/ceria.jpg",
+    location: "Denpasar",
+    whatsapp: "6282196545898",
+    website: "https://www.instagram.com/laundryceriadps?igshid=NDk5N2NlZjQ%3D"
+  },
+  {
+    id: 10,
+    name: "Soprint",
+    category: "Print & Fotocopy",
+    description:
+      "Cetak & Antar Sampai Tujuan.",
+    image: "/images/partners/soprint.jpg",
+    location: "Jimbaran",
+    whatsapp: "6282147622839",
+    website: "https://www.instagram.com/soprint.id?vrfl=MWhiZjh1MjA0cHU4Mg=="
+  },
 ];
 
 export default partners;

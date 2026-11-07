@@ -1,18 +1,49 @@
 
 import Header from "../components/Header.jsx";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import {
+  FaCheckCircle,
+  FaInfoCircle,
+  FaTimes,
+} from "react-icons/fa";
 import { supabase } from "../lib/supabaseClient";
 import "./AdminLogin.css";
 
 function AdminLogin() {
   const navigate = useNavigate();
+  const location = useLocation();
 
+  const [notification, setNotification] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Menerima notifikasi dari halaman lain
+  useEffect(() => {
+    if (location.state?.notification) {
+      setNotification(location.state.notification);
+
+      navigate(location.pathname, {
+        replace: true,
+        state: null,
+      });
+    }
+  }, [location, navigate]);
+
+  // Menghilangkan notifikasi otomatis
+  useEffect(() => {
+    if (!notification) return;
+
+    const timer = setTimeout(() => {
+      setNotification(null);
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, [notification]);
+
+  // Proses login admin
   async function handleLogin(event) {
     event.preventDefault();
     setLoading(true);
@@ -37,16 +68,25 @@ function AdminLogin() {
       if (profileError) {
         console.error("Profile error:", profileError);
         throw new Error(
-            `Gagal membaca profil: ${profileError.message}`
+          `Gagal membaca profil: ${profileError.message}`
         );
       }
 
       if (profile?.role !== "admin") {
         await supabase.auth.signOut();
-        throw new Error("Akun ini tidak memiliki akses admin.");
+        throw new Error(
+          "Akun ini tidak memiliki akses admin."
+        );
       }
 
-      navigate("/admin/dashboard");
+      navigate("/admin/dashboard", {
+        state: {
+          notification: {
+            type: "success",
+            message: "Login Admin Berhasil!",
+          },
+        },
+      });
     } catch (err) {
       setError(err.message || "Login gagal.");
     } finally {
@@ -56,6 +96,28 @@ function AdminLogin() {
 
   return (
     <div className="admin-login-page">
+      {notification && (
+        <div className={`auth-toast ${notification.type}`}>
+          <span className="auth-toast-icon">
+            {notification.type === "success" ? (
+              <FaCheckCircle />
+            ) : (
+              <FaInfoCircle />
+            )}
+          </span>
+
+          <strong>{notification.message}</strong>
+
+          <button
+            type="button"
+            onClick={() => setNotification(null)}
+            aria-label="Tutup notifikasi"
+          >
+            <FaTimes />
+          </button>
+        </div>
+      )}
+
       <Header />
 
       <main className="login-main">

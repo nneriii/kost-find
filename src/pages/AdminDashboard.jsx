@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   FaChartPie,
   FaCreditCard,
@@ -79,6 +79,7 @@ const isPending = (value) => {
 
 function AdminDashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [activeMenu, setActiveMenu] = useState("dashboard");
   const [loading, setLoading] = useState(true);
@@ -101,6 +102,155 @@ function AdminDashboard() {
   const [activities, setActivities] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [customers, setCustomers] = useState([]);
+  const [transactionDetails, setTransactionDetails] = useState([]);
+  const [completedSchedules, setCompletedSchedules] = useState([]);
+  const [kosts, setKosts] = useState([]);
+  const [updatingKost, setUpdatingKost] = useState(null);
+  const [kostToast, setKostToast] = useState("");
+  const [partners, setPartners] = useState([]);
+  const [loadingPartners, setLoadingPartners] = useState(false);
+  const [adminWhatsapp, setAdminWhatsapp] = useState("+62 896-7209-3127");
+  const [settingsSaved, setSettingsSaved] = useState(false);
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [settingsError, setSettingsError] = useState("");
+  const [toast, setToast] = useState(null);
+
+  const loadAdminSettings = async () => {
+    const { data, error } = await supabase
+      .from("admin_settings")
+      .select("whatsapp_number")
+      .eq("id", true)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Gagal mengambil pengaturan:", error);
+      setSettingsError(error.message);
+      return;
+    }
+
+    setAdminWhatsapp(data?.whatsapp_number || "");
+  };
+
+  useEffect(() => {
+    loadAdminSettings();
+  }, []);
+
+  const handleSaveSettings = async () => {
+    const phone = adminWhatsapp.replace(/\D/g, "");
+
+    if (!phone) {
+      setError("Nomor WhatsApp belum diisi.");
+      return;
+    }
+
+    const { error } = await supabase
+      .from("admin_settings")
+      .upsert({
+        id: true,
+        whatsapp_number: phone,
+        updated_at: new Date().toISOString(),
+      });
+
+    if (error) {
+      console.error("Gagal menyimpan pengaturan:", error);
+      setError(error.message);
+      return;
+    }
+
+    setSettingsSaved(true);
+  };
+
+  useEffect(() => {
+    const loadAdminWhatsapp = async () => {
+      const { data, error } = await supabase
+        .from("admin_settings")
+        .select("whatsapp_number")
+        .eq("id", true)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Gagal mengambil nomor WhatsApp:", error);
+        return;
+      }
+
+      if (data?.whatsapp_number) {
+        setAdminWhatsapp(data.whatsapp_number);
+      }
+    };
+
+    loadAdminWhatsapp();
+  }, []);
+
+  useEffect(() => {
+    if (location.state?.notification) {
+      setToast(location.state.notification);
+
+      navigate(location.pathname, {
+        replace: true,
+        state: null,
+      });
+    }
+  }, [location, navigate]);
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => {
+      setToast(null);
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!kostToast) return;
+
+    const timer = setTimeout(() => {
+      setKostToast("");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [kostToast]);
+
+  useEffect(() => {
+   if (!settingsSaved) return;
+
+    const timer = setTimeout(() => {
+      setSettingsSaved(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [settingsSaved]);
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => {
+      setToast(null);
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const loadPartners = async () => {
+    setLoadingPartners(true);
+
+    try {
+      const { data, error } = await supabase
+        .from("partners")
+        .select("*")
+        .order("id", { ascending: true });
+
+      if (error) throw error;
+
+      setPartners(data || []);
+    } catch (error) {
+      console.error("Gagal mengambil data partner:", error);
+      setError(error.message || "Gagal mengambil data partner.");
+    } finally {
+      setLoadingPartners(false);
+    }
+  };
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);
@@ -140,7 +290,7 @@ function AdminDashboard() {
           .select("*")
           .order("created_at", { ascending: false }),
 
-        supabase.from("kosts").select("id, available"),
+        supabase.from("kosts").select("*").order("id", { ascending: true }),
       ]);
 
       if (transactionError) throw transactionError;
@@ -148,14 +298,23 @@ function AdminDashboard() {
 
       const transactionRows = transactionData || [];
       const kostRows = kosts || [];
+      setKosts(kostRows);
 
       const { data: detailData, error: detailError } = await supabase
         .from("survey_transaction_details")
-        .select("transaction_id");
+        .select(`
+          transaction_id,
+          kost_name,
+          kost_area,
+          kost_price,
+          price_period
+        `);
 
       if (detailError) throw detailError;
 
       const detailRows = detailData || [];
+
+      setTransactionDetails(detailRows);
 
       const customerMap = new Map();
 
@@ -202,17 +361,13 @@ function AdminDashboard() {
         isPending(item.verification_status)
       ).length;
 
-      const dealCount = transactionRows.filter((item) => {
-        const status = (item.deal_status || "").toUpperCase();
+      const dealCount = transactionRows.filter(
+        (item) => item.customer_decision === "DEAL"
+      ).length;
 
-        return ["DEAL", "BERHASIL_DEAL"].includes(status);
-      }).length;
-
-      const noDealCount = transactionRows.filter((item) => {
-        const status = (item.deal_status || "").toUpperCase();
-
-        return status.includes("TIDAK_DEAL") || status === "TIDAK DEAL";
-      }).length;
+      const noDealCount = transactionRows.filter(
+        (item) => item.customer_decision === "TIDAK_DEAL"
+      ).length;
 
       const availableCount = kostRows.filter(
         (item) => item.available === true
@@ -244,9 +399,34 @@ function AdminDashboard() {
     loadDashboard();
   }, [loadDashboard]);
 
+  useEffect(() => {
+    if (activeMenu === "partner") {
+      loadPartners();
+    }
+  }, [activeMenu]);
+
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate("/admin", { replace: true });
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) throw error;
+
+      navigate("/admin", {
+        replace: true,
+        state: {
+          notification: {
+            type: "info",
+            message: "Admin berhasil logout.",
+          },
+        },
+      });
+    } catch (err) {
+      console.error("Logout gagal:", err);
+      setToast({
+        type: "error",
+        message: "Gagal logout. Silakan coba lagi.",
+      });
+    }
   };
 
   const selectedMenu = menuItems.find(
@@ -260,6 +440,151 @@ function AdminDashboard() {
   const pendingPayments = transactions.filter((item) =>
     isPending(item.verification_status)
   ).length;
+
+  const [updatingSurvey, setUpdatingSurvey] = useState(null);
+
+  const handleCompleteSurvey = async (transactionId) => {
+    if (updatingSurvey) return;
+
+    setUpdatingSurvey(transactionId);
+    setError("");
+
+    try {
+      const { data, error: updateError } = await supabase
+        .from("survey_transactions")
+        .update({
+          survey_result: "SURVEI_SELESAI",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", transactionId)
+        .select()
+        .single();
+
+      if (updateError) throw updateError;
+
+      setTransactions((previous) =>
+        previous.map((item) =>
+          item.id === transactionId
+            ? { ...item, ...data }
+            : item
+        )
+      );
+
+      await loadDashboard();
+    } catch (err) {
+      console.error("Gagal memperbarui status survei:", err);
+      setError(err.message || "Gagal memperbarui status survei.");
+    } finally {
+      setUpdatingSurvey(null);
+    }
+  };
+
+  const renderSchedulePage = () => {
+    const scheduleData = transactions.filter((item) => {
+      const paymentStatus = String(
+      item.verification_status || ""
+    )
+      .trim()
+      .toUpperCase();
+
+    const isRejected = [
+      "REJECTED",
+      "DITOLAK",
+    ].includes(paymentStatus);
+
+    return item.survey_date && !isRejected;
+  });
+
+    const formatScheduleDate = (value) => {
+      if (!value) return "-";
+      return value.toString().slice(0, 10);
+    };
+
+    const formatScheduleTime = (value) => {
+      if (!value) return "-";
+      return value.toString().slice(0, 5);
+    };
+
+    return (
+      <section className="admin-module admin-schedule-module">
+        <div className="admin-section-heading">
+          <h1>5. Jadwal Pendampingan Survei Kost</h1>
+          <p>
+            Kelola janji temu dan penugasan tim survei lapangan.
+          </p>
+        </div>
+
+        {error && (
+          <div className="admin-error">
+            <span>{error}</span>
+            <button onClick={loadDashboard}>Coba lagi</button>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="admin-loading">
+            Memuat jadwal survei...
+          </div>
+        ) : scheduleData.length === 0 ? (
+          <div className="admin-empty">
+            Belum ada jadwal pendampingan survei.
+          </div>
+        ) : (
+          <div className="admin-schedule-list">
+            {scheduleData.map((item) => {
+              const isCompleted =
+                item.survey_result === "SURVEI_SELESAI";
+
+              return (
+                <article
+                  className="admin-schedule-card"
+                  key={item.id}
+                >
+                  <div className="admin-schedule-customer">
+                    <strong>
+                      {item.customer_name || "Customer"} (
+                      {item.whatsapp || "-"})
+                    </strong>
+
+                    <p>
+                      Jadwal: {formatScheduleDate(item.survey_date)}
+                      {" - "}
+                      Jam {formatScheduleTime(item.survey_time)} WITA
+                    </p>
+                  </div>
+
+                  <div className="admin-schedule-actions">
+                    {isCompleted ? (
+                      <span className="admin-schedule-status completed">
+                        Survei Selesai
+                      </span>
+                    ) : (
+                      <>
+                        <span className="admin-schedule-status pending">
+                          Belum/Terjadwal
+                        </span>
+
+                        <button
+                          type="button"
+                          className="admin-schedule-complete"
+                          disabled={updatingSurvey === item.id}
+                          onClick={() => handleCompleteSurvey(item.id)}
+                        >
+                          {updatingSurvey === item.id
+                            ? "Menyimpan..."
+                            : "Tandai Survei Selesai ✓"}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    );
+  };
 
     const renderPaymentPage = () => (
         <section className="admin-module">
@@ -297,7 +622,7 @@ function AdminDashboard() {
                             <tbody>
                                 {transactions.length === 0 ? (
                                     <tr>
-                                        <td colSpan="5" className="admin-payment-empty">
+                                        <td colSpan="5" className="admin-empty">
                                             Belum ada data transaksi.
                                         </td>
                                     </tr>
@@ -459,39 +784,90 @@ function AdminDashboard() {
                     throw new Error("Sesi login admin tidak ditemukan. Silakan login ulang.");
                 }
 
+                console.log("LOGIN SESSION:", {
+                  userId: session.user.id,
+                  email: session.user.email,
+                });
+
                 const { data, error } = await supabase.functions.invoke(
-                    "verify-payment",
-                {
+                  "verify-payment",
+                  {
                     body: {
-                        transaction_id: selectedPayment.id,
-                        status,
+                      transaction_id: selectedPayment.id,
+                      payment_type: selectedPayment.paymentType,
+                      status,
                     },
+                    headers: {
+                      Authorization: `Bearer ${session.access_token}`,
+                    },
+                  }
+                );
+
+                if (error) {
+                  console.error("Edge Function error:", error);
+
+                  // Ambil pesan error asli dari server
+                  if (error.context instanceof Response) {
+                    const errorBody = await error.context.text();
+                    console.error("Server response:", errorBody);
+
+                    throw new Error(
+                      errorBody || "Edge Function gagal memproses pembayaran."
+                    );
+                  }
+
+                  throw error;
                 }
-            );
 
-    if (error) {
-      console.error("Edge Function error:", error);
-      throw error;
-    }
+                if (!data?.success) {
+                  throw new Error(data?.error || "Gagal memperbarui pembayaran.");
+                }
 
-    if (!data?.success) {
-      throw new Error(data?.error || "Gagal memperbarui pembayaran.");
-    }
+                // Tampilkan notifikasi
+                setToast({
+                  type: status === "VERIFIED" ? "success" : "error",
+                  message:
+                    status === "VERIFIED"
+                      ? "Pembayaran berhasil diverifikasi!"
+                      : "Pembayaran ditolak!",
+                  });
 
-    setSelectedPayment(null);
-    setProofUrl("");
+                setSelectedPayment(null);
+                setProofUrl("");
 
-    await loadDashboard();
+                await loadDashboard();
 
-  } catch (err) {
-    console.error("Payment verification error:", err);
-    setProofError(
-      err.message || "Gagal menghubungi server verifikasi pembayaran."
-    );
-  } finally {
-    setProcessingPayment(false);
-  }
-};
+                } catch (err) {
+                  console.error("Payment verification error:", err);
+
+                  let errorMessage = err.message || "Gagal memperbarui pembayaran.";
+
+                  // Ambil pesan asli dari Edge Function
+                  if (err.context) {
+                    try {
+                      const responseError = await err.context.json();
+
+                      errorMessage =
+                        responseError.error ||
+                        responseError.message ||
+                        errorMessage;
+                    } catch {
+                      // Gunakan pesan error awal jika response tidak bisa dibaca
+                    }
+                  }
+
+                  // Tampilkan notifikasi error
+                  setToast({
+                    type: "error",
+                    message: errorMessage,
+                  });
+
+                  setProofError(errorMessage);
+
+                } finally {
+                  setProcessingPayment(false);
+                }
+              };
 
 
   const renderVerificationPage = () => {
@@ -500,16 +876,31 @@ function AdminDashboard() {
     );
 
     const dealWaiting = transactions.filter((item) => {
-      const status = (
-        item.settlement_payment_status ||
-        item.deal_payment_status ||
-        ""
-      ).toString().trim().toUpperCase();
+      const status = String(
+        item.settlement_payment_status || ""
+      ).trim().toUpperCase();
 
-      return ["PENDING", "MENUNGGU", "WAITING"].includes(status);
+      const decision = String(
+        item.customer_decision || ""
+      ).trim().toUpperCase();
+
+      const proof = String(
+        item.settlement_payment_proof_url || ""
+      ).trim();
+
+      return (
+        decision === "DEAL" &&
+        Boolean(proof) &&
+        [
+          "MENUNGGU_VERIFIKASI",
+          "PENDING",
+          "MENUNGGU",
+          "WAITING",
+        ].includes(status)
+      );
     });
 
-      const renderVerificationCard = (item, type) => (
+    const renderVerificationCard = (item, type) => (
     <div className="admin-verification-card" key={item.id}>
       <div className="admin-verification-card-header">
         <strong>
@@ -545,7 +936,7 @@ function AdminDashboard() {
           </div>
 
           {surveyWaiting.length === 0 ? (
-            <p className="admin-verification-empty">
+            <p className="admin-empty">
               Tidak ada pembayaran 30k yang menunggu verifikasi.
             </p>
           ) : (
@@ -563,7 +954,7 @@ function AdminDashboard() {
           </div>
 
           {dealWaiting.length === 0 ? (
-            <p className="admin-verification-empty">
+            <p className="admin-empty">
               Tidak ada pembayaran 20k deal yang menunggu verifikasi.
             </p>
           ) : (
@@ -612,7 +1003,7 @@ function AdminDashboard() {
                         <tbody>
                             {customers.length === 0 ? (
                                 <tr>
-                                    <td colSpan="4" className="admin-customer-empty">
+                                    <td colSpan="4" className="admin-empty">
                                         Belum ada data customer.
                                     </td>
                                 </tr>
@@ -661,9 +1052,633 @@ function AdminDashboard() {
         </section>
     );
 
+  const getSurveyStatusText = (item) => {
+    if (!item) return "BELUM ADA DATA";
+
+    const surveyResult = String(item.survey_result || "")
+      .trim()
+      .toUpperCase();
+
+    const verificationStatus = String(item.verification_status || "")
+      .trim()
+      .toUpperCase();
+
+    const customerDecision = String(item.customer_decision || "")
+      .trim()
+      .toUpperCase();
+
+    const settlementStatus = String(
+      item.settlement_payment_status || item.deal_payment_status || ""
+    )
+      .trim()
+      .toUpperCase();
+
+    // 1. Pembayaran awal Rp30.000 ditolak
+    if (verificationStatus === "REJECTED") {
+      return "PEMBAYARAN 30K DITOLAK";
+    }
+
+    // 2. Customer memilih DEAL
+    if (customerDecision === "DEAL") {
+      if (settlementStatus === "SUDAH_BAYAR") {
+        return "DEAL - PEMBAYARAN LENGKAP";
+      }
+
+      if (settlementStatus === "DITOLAK") {
+        return "PELUNASAN 20K DITOLAK";
+      }
+
+      return "DEAL — MENUNGGU VERIFIKASI RP20.000";
+    }
+
+    // 3. Customer memilih TIDAK DEAL
+    if (customerDecision === "TIDAK_DEAL") {
+      return "TIDAK DEAL - SELESAI";
+    }
+
+    // 4. Survei selesai, customer belum memilih
+    if (surveyResult === "SURVEI_SELESAI") {
+      return "SURVEI SELESAI - MENUNGGU KEPUTUSAN DEAL";
+    }
+
+    // 5. Pembayaran awal Rp30.000 belum diverifikasi
+    if (
+      !["VERIFIED", "TERVERIFIKASI", "APPROVED", "BERHASIL"]
+        .includes(verificationStatus)
+    ) {
+      return "MENUNGGU VERIFIKASI RP30.000";
+    }
+
+    // 6. Pembayaran awal terverifikasi, survei belum selesai
+    return "MENUNGGU SURVEI";
+  };
+
+  const renderSurveyStatusPage = () => {
+    return (
+      <section className="admin-module admin-survey-status-module">
+        <div className="admin-section-heading">
+          <h1>6. Status Survei Customer</h1>
+          <p>Monitoring tahapan pelaksanaan survei lapangan.</p>
+        </div>
+
+        {error ? (
+          <div className="admin-error">
+            <span>{error}</span>
+            <button onClick={loadDashboard}>Coba lagi</button>
+          </div>
+        ) : loading ? (
+          <div className="admin-loading">
+            Memuat status survei...
+          </div>
+        ) : transactions.length === 0 ? (
+          <div className="admin-empty">
+            Belum ada data transaksi survei.
+          </div>
+        ) : (
+          <div className="admin-survey-status-list">
+            {transactions.filter(Boolean).map((item) => {
+              const relatedKosts = transactionDetails.filter(
+                (detail) => detail.transaction_id === item.id
+              );
+
+              const kostNames = relatedKosts
+                .map((detail) => {
+                  const name = detail.kost_name || "Kost";
+                  const area = detail.kost_area || "";
+
+                  return area ? `${name} ${area}` : name;
+                })
+                .filter(Boolean);
+
+              const kostDescription = [
+                ...new Set(kostNames),
+              ].join(", ");
+
+              const statusText = getSurveyStatusText(item);
+
+              return (
+                <article
+                  className="admin-survey-status-card"
+                  key={item.id}
+                >
+                  <div className="admin-survey-status-info">
+                    <strong>
+                      {item.transaction_code || item.id} -{" "}
+                      {item.customer_name || "-"}
+                    </strong>
+
+                    <p>
+                      {kostDescription || "Belum ada detail kost"}
+                    </p>
+                  </div>
+
+                  <strong className="admin-survey-status-label">
+                    {statusText}
+                  </strong>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    );
+  };
+
+
+  const renderDealPage = () => {
+    const dealTransactions = transactions.filter((item) => {
+      return (
+        String(item.customer_decision || "")
+          .trim()
+          .toUpperCase() === "DEAL"
+      );
+    });
+
+    const formatRupiah = (value) =>
+      new Intl.NumberFormat("id-ID").format(Number(value || 0));
+
+    const getSettlementLabel = (item) => {
+      const status = String(
+        item.settlement_payment_status || ""
+      ).trim().toUpperCase();
+
+      if (status === "SUDAH_BAYAR") {
+        return "LUNAS - TERVERIFIKASI";
+      }
+
+      if (status === "MENUNGGU_VERIFIKASI") {
+        return "MENUNGGU VERIFIKASI";
+      }
+
+      if (status === "DITOLAK") {
+        return "PEMBAYARAN DITOLAK";
+      }
+
+      return "BELUM BAYAR";
+    };
+
+    return (
+      <section className="admin-module">
+        <div className="admin-section-heading">
+          <h2>7. Daftar Customer DEAL</h2>
+          <p>
+            Monitoring hasil kesepakatan DEAL dan status pelunasan Rp20.000.
+          </p>
+        </div>
+
+        {error ? (
+          <div className="admin-error">
+            <span>{error}</span>
+            <button onClick={loadDashboard}>Coba lagi</button>
+          </div>
+        ) : loading ? (
+          <div className="admin-loading">
+            Memuat data DEAL...
+          </div>
+        ) : dealTransactions.length === 0 ? (
+          <div className="admin-empty">
+            Belum ada customer yang memilih DEAL.
+          </div>
+        ) : (
+          <div className="admin-deal-list">
+            {dealTransactions.map((item) => (
+              <article className="admin-deal-card" key={item.id}>
+                <div className="admin-deal-info">
+                  <strong>
+                    {item.customer_name || "-"} (
+                    {item.whatsapp || item.phone || "-"})
+                  </strong>
+
+                  <p>
+                    Status Bayar {formatRupiah(item.settlement_fee || 20000)}:{" "}
+                    {getSettlementLabel(item)}
+                  </p>
+                </div>
+
+                <span className="admin-deal-badge">
+                  DEAL
+                </span>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  };
+
+  const handleToggleKostStatus = async (kost) => {
+    if (updatingKost === kost.id) return;
+
+    setUpdatingKost(kost.id);
+    setError("");
+
+    try {
+      const newStatus = !kost.available;
+      const statusText = newStatus ? "TERSEDIA" : "PENUH";
+
+      const { error: updateError } = await supabase
+        .from("kosts")
+        .update({ available: newStatus })
+        .eq("id", kost.id);
+
+      if (updateError) throw updateError;
+
+      setKosts((current) =>
+        current.map((item) =>
+          item.id === kost.id
+            ? { ...item, available: newStatus }
+            : item
+        )
+      );
+
+      setKostToast(
+        `Status kost ${kost.name} diubah menjadi ${statusText}.`
+      );
+
+    } catch (err) {
+      console.error("Gagal mengubah status kost:", err);
+      setError(err.message || "Gagal mengubah status kost.");
+    } finally {
+      setUpdatingKost(null);
+    }
+  };
+
+  const renderKostPage = () => (
+    <section className="admin-module">
+      <div className="admin-section-heading">
+        <h1>8. Kelola Data Kost (Katalog)</h1>
+        <p>
+          Ubah status ketersediaan (TERSEDIA / PENUH) atau tambah data kost baru.
+        </p>
+      </div>
+
+      {error && (
+        <div className="admin-error">
+          <span>{error}</span>
+          <button onClick={loadDashboard}>Coba lagi</button>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="admin-loading">Memuat data kost...</div>
+      ) : kosts.length === 0 ? (
+        <div className="admin-empty">Belum ada data kost.</div>
+      ) : (
+        <div className="admin-katalog-list">
+          {kosts.map((kost) => (
+            <div className="admin-katalog-card" key={kost.id}>
+              <div className="admin-katalog-info">
+                <img
+                  src={kost.image_url || "/images/kost/default.jpg"}
+                  alt={kost.name}
+                  className="admin-katalog-image"
+                  onError={(e) => {
+                    e.currentTarget.src = "/images/kost/default.jpg";
+                  }}
+                />
+
+                <div className="admin-katalog-description">
+                  <strong>{kost.name}</strong>
+
+                  <span>
+                    Wilayah {kost.area} —{" "}
+                    {kost.price != null
+                      ? `Rp ${Number(kost.price).toLocaleString("id-ID")}`
+                      : "Harga belum tersedia"}
+                    {kost.price_period === "yearly" ? " / tahun" : " / bulan"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="admin-katalog-actions">
+                <span
+                  className={`admin-katalog-status ${
+                    kost.available ? "available" : "full"
+                  }`}
+                >
+                  {kost.available ? "TERSEDIA" : "PENUH"}
+                </span>
+
+                <button
+                  type="button"
+                  className="admin-katalog-button"
+                  onClick={() => handleToggleKostStatus(kost)}
+                  disabled={updatingKost === kost.id}
+                >
+                  {updatingKost === kost.id
+                    ? "Memproses..."
+                    : "Ubah Status"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {kostToast && (
+        <div className="admin-kost-toast">
+          <FaCheckCircle />
+          <span>{kostToast}</span>
+
+          <button
+            type="button"
+            onClick={() => setKostToast("")}
+            aria-label="Tutup notifikasi"
+          >
+            <FaTimes />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+
+  const renderFullKostPage = () => {
+    const fullKosts = kosts.filter((kost) => !kost.available);
+
+    return (
+      <section className="admin-module">
+        <div className="admin-section-heading">
+          <h1>9. Daftar Kost Penuh</h1>
+          <p>
+            Kamar kost yang sudah terisi penuh dan disembunyikan dari pilihan
+            pemesanan survei.
+          </p>
+        </div>
+
+        {error ? (
+          <div className="admin-error">
+            <span>{error}</span>
+            <button onClick={loadDashboard}>Coba lagi</button>
+          </div>
+        ) : loading ? (
+          <div className="admin-loading">
+            Memuat data kost penuh...
+          </div>
+        ) : (
+          <div className="admin-full-kost-wrapper">
+            {fullKosts.length === 0 ? (
+              <div className="admin-empty">
+                Belum ada kost yang berstatus penuh.
+              </div>
+            ) : (
+              <div className="admin-full-kost-grid">
+                {fullKosts.map((kost) => (
+                  <article className="admin-full-kost-card" key={kost.id}>
+                    <img
+                      src={kost.image_url || "/images/kost/default.jpg"}
+                      alt={kost.name}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/kost/default.jpg";
+                      }}
+                    />
+
+                    <div className="admin-full-kost-info">
+                      <strong>{kost.name}</strong>
+                      <span>{kost.area}</span>
+                      <span className="admin-full-kost-status">
+                        PENUH
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+    );
+  };
+
+  const renderPartnerPage = () => (
+    <section className="admin-module">
+      <div className="admin-section-heading">
+        <h1>10. Manajemen KostFind Partner UMKM</h1>
+        <p>Kelola tautan dan promosi partner terdaftar.</p>
+      </div>
+
+      {error ? (
+        <div className="admin-error">
+          <span>{error}</span>
+          <button onClick={loadPartners}>Coba lagi</button>
+        </div>
+      ) : loadingPartners ? (
+        <div className="admin-loading">
+          Memuat data partner...
+        </div>
+      ) : partners.length === 0 ? (
+        <div className="admin-empty">
+          Belum ada partner KostFind yang terdaftar.
+        </div>
+      ) : (
+        <div className="admin-partner-list">
+          {partners.map((partner) => (
+            <div className="admin-partner-item" key={partner.id}>
+              <div className="admin-partner-info">
+                <strong>{partner.name}</strong>
+
+                <span>
+                  {partner.category} - {partner.address || "-"}
+                </span>
+              </div>
+
+              {partner.website ? (
+                <a
+                  href={partner.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="admin-partner-link"
+                >
+                  Link Website
+                </a>
+              ) : (
+                <span className="admin-partner-link">
+                  Website belum tersedia
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+
+
+  const renderReportPage = () => {
+    const isPaid = (value) => {
+      const status = String(value || "")
+        .trim()
+        .toUpperCase();
+
+      return [
+        "VERIFIED",
+        "TERVERIFIKASI",
+        "APPROVED",
+        "BERHASIL",
+        "PAID",
+        "LUNAS",
+        "SUCCESS",
+        "SUCCEEDED",
+        "SUDAH_BAYAR",
+      ].includes(status);
+    };
+
+    // Pendapatan survei Rp30.000
+   const verifiedSurvey = transactions.filter((item) =>
+      [
+        item.initial_payment_status,
+        item.verification_status,
+      ].some(isPaid)
+    );
+
+    // Pendapatan pelunasan DEAL Rp20.000
+    const verifiedDeal = transactions.filter((item) => {
+      const decision = String(item.customer_decision || "")
+        .trim()
+        .toUpperCase();
+
+      return (
+        decision === "DEAL" &&
+        [
+          item.settlement_payment_status,
+          item.deal_payment_status,
+        ].some(isPaid)
+      );
+    });
+
+    const surveyRevenue = verifiedSurvey.length * 30000;
+    const dealRevenue = verifiedDeal.length * 20000;
+    const totalRevenue = surveyRevenue + dealRevenue;
+
+    const formatRupiah = (value) =>
+      `Rp ${value.toLocaleString("id-ID")}`;
+
+    return (
+      <section className="admin-module admin-report-module">
+        <div className="admin-section-heading">
+          <h1>11. Laporan Pendapatan Layanan</h1>
+          <p>
+            Ringkasan total pendapatan dari biaya survei dan komitmen deal.
+          </p>
+        </div>
+
+        {error ? (
+          <div className="admin-error">
+            <span>{error}</span>
+            <button onClick={loadDashboard}>
+              Coba lagi
+            </button>
+          </div>
+        ) : loading ? (
+          <div className="admin-loading">
+            Memuat laporan pendapatan...
+          </div>
+        ) : (
+          <div className="admin-report-content">
+            <div className="admin-report-total">
+              <span>TOTAL PENDAPATAN TERVERIFIKASI</span>
+              <strong>{formatRupiah(totalRevenue)}</strong>
+            </div>
+
+            <div className="admin-report-breakdown">
+              <div className="admin-report-card">
+                <span>Biaya Survei (Rp30k):</span>
+                <strong>{formatRupiah(surveyRevenue)}</strong>
+              </div>
+
+              <div className="admin-report-card">
+                <span>Pelunasan Deal (Rp20k):</span>
+                <strong>{formatRupiah(dealRevenue)}</strong>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+    );
+  };
+
+  const renderSettingsPage = () => (
+    <section className="admin-module admin-settings-module">
+      <div className="admin-section-heading">
+        <h1>12. Pengaturan Sistem Admin</h1>
+        <p>Konfigurasi akun dan nomor QRIS KostFind.</p>
+      </div>
+
+      <div className="admin-settings-form">
+        <div className="admin-settings-group">
+          <label htmlFor="admin-whatsapp">
+            Nomor WhatsApp Business Admin
+          </label>
+
+          <input
+            id="admin-whatsapp"
+            type="tel"
+            value={adminWhatsapp}
+            onChange={(e) => {
+              setAdminWhatsapp(e.target.value);
+              setSettingsSaved(false);
+            }}
+          />
+        </div>
+
+        <div className="admin-settings-group">
+          <label>Status QRIS Pembayaran</label>
+
+          <span className="admin-settings-status">
+            AKTIF
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="admin-settings-save"
+          onClick={handleSaveSettings}
+          disabled={savingSettings}
+        >
+          {savingSettings ? "Menyimpan..." : "Simpan Pengaturan"}
+        </button>
+
+        {settingsError && (
+          <p className="admin-settings-error">{settingsError}</p>
+        )}
+
+        {settingsSaved && (
+          <div className="admin-settings-toast">
+            <span className="admin-settings-toast-icon">✓</span>
+            <span>Pengaturan disimpan!</span>
+
+            <button
+              type="button"
+              onClick={() => setSettingsSaved(false)}
+              aria-label="Tutup notifikasi"
+            >
+              <FaTimes />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+
   return (
     <div className="admin-page">
+
       <Header />
+      {toast && (
+        <div className={`admin-toast ${toast.type}`}>
+          <span className="admin-toast-icon">
+            {toast.type === "success" ? "✓" : "!"}
+          </span>
+
+          <strong>{toast.message}</strong>
+
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            aria-label="Tutup notifikasi"
+          >
+            <FaTimes />
+          </button>
+        </div>
+      )}
 
       <div className="admin-layout">
         <aside className="admin-sidebar">
@@ -892,7 +1907,7 @@ function AdminDashboard() {
                             <span>›</span>
                             <p>
                               {formatDate(activity.created_at)} - Transaksi{" "}
-                              {activity.transaction_code || activity.id} berhasil dibuat.
+                              {activity.transaction_code || activity.id} berhasil dibuat oleh <strong>{activity.customer_name || "User tidak diketahui"}</strong>.
                             </p>
                           </div>
                         ))
@@ -908,6 +1923,22 @@ function AdminDashboard() {
             renderVerificationPage()
           ) : activeMenu === "customer" ? (
             renderCustomerPage()
+          ) : activeMenu === "partner" ? (
+            renderPartnerPage()
+          ) : activeMenu === "kost" ? (
+            renderKostPage()
+          ) : activeMenu === "kost-penuh" ? (
+            renderFullKostPage()
+          ) : activeMenu === "jadwal" ? (
+            renderSchedulePage()
+          ) : activeMenu === "status" ? (
+            renderSurveyStatusPage()
+          ) : activeMenu === "deal" ? (
+            renderDealPage()
+          ) : activeMenu === "laporan" ? (
+            renderReportPage()
+          ) : activeMenu === "pengaturan" ? (
+            renderSettingsPage()
           ) : (
             <section className="admin-module">
               <h1>

@@ -2062,7 +2062,7 @@ textarea {
 .transaction-code-label {
   color: #94a3b8;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .transaction-card-header h3 {
@@ -2800,4 +2800,422 @@ textarea {
 .hero-menu button:active,
 .hero-menu a:active {
   transform: scale(0.97);
+}
+
+.qris-image-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 181px;
+  min-width: 181px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 16px;
+  gap: 10px;
+}
+
+.qris-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.qris-image {
+  display: block;
+  width: 137px;
+  height: 137px;
+  object-fit: contain;
+}
+
+.qris-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.transaction-contact-button {
+  width: 100%;
+  min-height: 30px;
+  border: none;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 520;
+  font-family: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.transaction-contact-button.active {
+  background-color: #059669;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.transaction-contact-button.active:hover {
+  background-color: #047857;
+}
+
+.transaction-contact-button.disabled {
+  background-color: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+
+.survey-decision-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: #eaf7ee;
+  border: 1px solid #b9e2c5;
+  color: #176b37;
+}
+
+.survey-decision-result > svg {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.survey-decision-result strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.survey-decision-result p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.survey-decision-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   PANEL KEPUTUSAN SURVEI
+========================================= */
+
+.survey-completed-panel {
+  margin-top: 24px;
+  padding: 24px;
+  background: #f5f9fc;
+  border: 1px solid #d9e5f0;
+  border-radius: 16px;
+}
+
+.survey-completed-header h3 {
+  margin: 0 0 10px;
+  color: #0b304c;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.survey-completed-header p {
+  margin: 0;
+  color: #526579;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.survey-decision-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.survey-decision-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 15px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.deal-button {
+  background: #079669;
+  color: #ffffff;
+}
+
+.deal-button:hover:not(:disabled) {
+  background: #067b57;
+  transform: translateY(-2px);
+}
+
+.not-deal-button {
+  background: #c04444;
+  color: #ffffff;
+  border: 1px solid #e5bcbc !important;
+}
+
+.not-deal-button:hover:not(:disabled) {
+  background: #c04444;
+  transform: translateY(-2px);
+}
+
+.survey-decision-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* HASIL KEPUTUSAN */
+
+.survey-decision-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: #eaf7ee;
+  border: 1px solid #b9e2c5;
+  color: #176b37;
+}
+
+.survey-decision-result > svg {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.survey-decision-result strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.survey-decision-result p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .survey-completed-panel {
+    padding: 18px;
+  }
+
+  .survey-completed-header h3 {
+    font-size: 18px;
+  }
+
+  .survey-decision-buttons {
+    flex-direction: column;
+  }
+
+  .survey-decision-buttons button {
+    width: 100%;
+  }
+}
+
+.toast-close svg {
+  font-size: 14px;
+}
+
+.decision-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  border: 1px solid;
+}
+
+.decision-approved {
+  background: #eaf7ef;
+  border-color: #a7dfbb;
+  color: #166534;
+}
+
+.decision-rejected {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.decision-result svg {
+  font-size: 24px;
+  margin-top: 2px;
+}
+
+.toast.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.decision-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 24px;
+  border-radius: 16px;
+  border: 1px solid;
+  min-height: auto;
+}
+
+.decision-result strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.decision-result p {
+  margin: 0;
+}
+
+.decision-result svg {
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+/* Rapikan footer card kost */
+.kost-card-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.kost-price {
+  flex: 1;
+  min-width: 0;
+}
+
+.kost-price p {
+  margin: 6px 0 0;
+  line-height: 1.3;
+}
+
+.kost-price small {
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.select-kost-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin: 0;
+  align-self: flex-end;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+  .kost-card-footer {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .select-kost-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* CARD KOST */
+.kost-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.kost-image-wrapper {
+  width: 100%;
+  height: 240px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.kost-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kost-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.kost-card-body h2 {
+  margin: 0 0 8px;
+}
+
+.kost-address {
+  margin-bottom: 20px;
+  min-height: 24px;
+}
+
+.kost-card-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e5edf5;
+}
+
+.kost-price {
+  flex: 1;
+  min-width: 0;
+}
+
+.kost-price span {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.kost-price p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.select-kost-button {
+  flex-shrink: 0;
+  margin: 0;
+  white-space: nowrap;
+  align-self: center;
+}
+
+@media (max-width: 480px) {
+  .kost-card-footer {
+    flex-wrap: wrap;
+  }
+
+  .select-kost-button {
+    width: 100%;
+    justify-content: center;
+  }
 }
