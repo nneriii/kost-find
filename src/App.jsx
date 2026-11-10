@@ -11,11 +11,21 @@ import KostDetail from "./pages/KostDetail.jsx";
 import "./App.css";
 
 function HomePage() {
-  const [showPartnerPopup, setShowPartnerPopup] = useState(true);
+  const [showPartnerPopup, setShowPartnerPopup] = useState(() => {
+    const alreadyShown = sessionStorage.getItem("partnerPopupShown");
+
+    if (!alreadyShown) {
+      sessionStorage.setItem("partnerPopupShown", "true");
+      return true;
+    }
+
+    return false;
+  });
 
   return (
     <>
       <Home />
+
       {showPartnerPopup && (
         <PartnerPopup onClose={() => setShowPartnerPopup(false)} />
       )}
