@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { useMemo, useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -1196,7 +1196,7 @@ function Home() {
             </span>
 
             <h1 id="hero-title">
-              Cari Kost Nyaman Tanpa Ribet
+              Cari Kost Nyaman Tanpa Ribet{" "}
               <br className="desktop-break" />
               dengan Jaminan Survei Resmi
             </h1>
@@ -1416,6 +1416,13 @@ function Home() {
                           <FontAwesomeIcon icon={faLocationDot} />
                           {kost.address}
                         </p>
+
+                        <Link
+                          to={`/kost/${kost.id}`}
+                          className="view-detail-button"
+                        >
+                          Lihat Detail
+                        </Link>
 
                         <div className="kost-card-footer">
                           <div className="kost-price">
