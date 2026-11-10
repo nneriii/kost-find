@@ -1292,7 +1292,7 @@ function Home() {
             >
               <div className="filter-group">
                 <label htmlFor="area-filter">
-                  WILAYAH ADMIN KOST
+                  WILAYAH KOST
                 </label>
 
                 <select
