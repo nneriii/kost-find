@@ -21,6 +21,7 @@ import {
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import PartnerPage from "../components/PartnerPage";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 import "./Home.css";
 
 // =========================================
@@ -1482,6 +1483,7 @@ function Home() {
                 Tidak ada kost di wilayah yang dipilih.
               </p>
             )}
+        <Footer />
         </>
       )}
 
@@ -1490,7 +1492,10 @@ function Home() {
         ========================================= */}
 
         {activeView === "partners" && (
-          <PartnerPage />
+          <>
+            <PartnerPage />
+            <Footer />
+          </>
         )}
 
         {/* =========================================
@@ -1795,7 +1800,7 @@ function Home() {
                                 }
                               >
                                 <FontAwesomeIcon icon={faCheck} />
-                                  [DEAL] Saya Berminat & Ingin Ambil Kamar
+                                  Saya Berminat & Ingin Ambil Kamar
                               </button>
 
                               <button
@@ -1807,7 +1812,7 @@ function Home() {
                                 }
                               >
                                 <FontAwesomeIcon icon={faXmark} />
-                                  [TIDAK DEAL] Saya Belum Berminat
+                                  Saya Belum Berminat
                               </button>
                             </div>
                           )}

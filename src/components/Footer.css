@@ -1,0 +1,111 @@
+/* =========================================
+   KOSTFIND FOOTER
+========================================= */
+
+.kostfind-footer {
+  width: 100%;
+  margin-top: 45px;
+  padding: 30px 35px 18px;
+  background: linear-gradient(135deg, #105b7a, #0d3552);
+  color: #ffffff;
+  border-radius: 20px 20px 0 0;
+}
+
+.footer-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding-bottom: 25px;
+}
+
+.footer-brand h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.footer-brand p {
+  margin: 0 0 6px;
+  color: #eaf4fa;
+  font-size: 13px;
+}
+
+.footer-brand span {
+  color: #b9d0df;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact h4 {
+  margin: 0 0 3px;
+  font-size: 16px;
+}
+
+.footer-contact a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #eaf4fa;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact a:hover {
+  color: #55d6f5;
+}
+
+.footer-contact svg {
+  width: 17px;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.footer-bottom {
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #b9d0df;
+  font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .kostfind-footer {
+    margin-top: 30px;
+    padding: 25px 20px 16px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .footer-brand h3 {
+    font-size: 21px;
+  }
+
+  .footer-contact {
+    gap: 13px;
+  }
+
+  .footer-contact a {
+    font-size: 13px;
+  }
+}
