@@ -44,4 +44,4 @@ Database operations and relationships support the platform's main workflows.
 
 ---
 
-Developed as part of a student project at Universitas Udayana.
+Developed as a paid development partner for a project under Universitas Udayana's MBKM program.
