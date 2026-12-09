@@ -40,11 +40,11 @@ Database operations and relationships support the platform's main workflows.
 - Developed core features, including property listings, search and filtering, survey scheduling, and transaction management.
 - Managed the development process, integration, testing, and deployment.
 
-## Live Demo
+## Live Web
 
-[Visit KostFind](https://kost-find-indol.vercel.app/)
+[View KostFind](https://kost-find-indol.vercel.app/)
 
-## Repository
+## Project Repository
 
 [GitHub Repository](https://github.com/nneriii/kost-find)
 
