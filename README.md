@@ -25,6 +25,15 @@ KostFind uses Supabase PostgreSQL to manage application data, including user inf
 
 Database operations and relationships support the platform's main workflows.
 
+## Development & Contributions
+
+- Designed and developed the KostFind platform from the initial concept to implementation.
+- Built responsive user interfaces using React and JavaScript.
+- Designed and managed the relational database using Supabase PostgreSQL.
+- Implemented database operations, relationships, and Supabase Edge Functions.
+- Developed core features, including property listings, search and filtering, survey scheduling, and transaction management.
+- Managed the development process, integration, testing, and deployment.
+
 ## Live Demo
 
 [Visit KostFind](https://kost-find-indol.vercel.app/)
