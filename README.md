@@ -1,4 +1,5 @@
-# KostFind — Boarding House Platform
+# KostFind
+## Boarding House Platform
 
 KostFind is a web-based platform designed to help students find boarding houses around the Universitas Udayana area in Bali.
 
@@ -6,11 +7,16 @@ The platform provides property information and features to support the boarding 
 
 ## Features
 
-- **Property Listings** — Display boarding house information, including location, price, type, and other details.
-- **Search & Filtering** — Help users find properties based on their preferences.
-- **Property Details** — Provide more information about selected boarding houses.
-- **Survey Scheduling** — Support the process of arranging property visits.
-- **User & Transaction Management** — Manage user-related and transaction data.
+- **Property Listings**
+  Display boarding house information, including location, price, type, and other details.
+- **Search & Filtering**
+  Help users find properties based on their preferences.
+- **Property Details**
+  Provide more information about selected boarding houses.
+- **Survey Scheduling**
+  Support the process of arranging property visits.
+- **User & Transaction Management**
+  Manage user-related and transaction data.
 
 ## Tech Stack
 
