@@ -1,16 +1,38 @@
-# React + Vite
+# KostFind — Boarding House Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+KostFind is a web-based platform designed to help students find boarding houses around the Universitas Udayana area in Bali.
 
-Currently, two official plugins are available:
+The platform provides property information and features to support the boarding house search process, including property browsing, search, and survey scheduling.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Property Listings** — Display boarding house information, including location, price, type, and other details.
+- **Search & Filtering** — Help users find properties based on their preferences.
+- **Property Details** — Provide more information about selected boarding houses.
+- **Survey Scheduling** — Support the process of arranging property visits.
+- **User & Transaction Management** — Manage user-related and transaction data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- **Frontend:** React, JavaScript, Vite
+- **Database:** Supabase PostgreSQL
+- **Backend Services:** Supabase Edge Functions
+- **Development Tools:** Git, GitHub, Visual Studio Code
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Database
+
+KostFind uses Supabase PostgreSQL to manage application data, including user information, property listings, survey schedules, and transactions.
+
+Database operations and relationships support the platform's main workflows.
+
+## Live Demo
+
+[Visit KostFind](https://kost-find-indol.vercel.app/)
+
+## Repository
+
+[GitHub Repository](https://github.com/nneriii/kost-find)
+
+---
+
+Developed as part of a student project at Universitas Udayana.
